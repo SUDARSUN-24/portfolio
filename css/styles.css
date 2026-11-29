@@ -766,6 +766,47 @@ p a, dd a { text-decoration: underline; text-decoration-thickness: 1px; text-und
 .chat__menu { width: 100%; border-top: 1px solid rgb(0 0 0 / .2); }
 .chat > figcaption { padding: .6rem 1rem; background: #1b1b1b; color: #b9b3aa; text-align: center; }
 
+/* ---------- Jarvis: laptop + phone screenshots, and how the phone gets in ---------- */
+.remote__shots { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; align-items: end; }
+.remote__shot { display: grid; gap: .7rem; align-content: end; }
+.remote__shot--laptop { grid-column: 1 / -1; }
+.remote__shot--laptop .shot-link img { width: 100%; height: auto; aspect-ratio: 880 / 770; object-fit: cover; }
+.phone {
+  border: 7px solid #1d2630;
+  border-radius: 26px;
+  background: #05080d;
+  box-shadow: var(--shadow);
+}
+.phone img { display: block; width: 100%; height: auto; }
+.remote__cap { font-size: var(--step--1); line-height: 1.45; color: var(--ink-2); }
+.remote__cap .label { display: block; color: var(--accent); margin-bottom: .15rem; }
+.remote__flow {
+  display: grid;
+  gap: 1.6rem;
+  margin-top: 2.25rem;
+  list-style: none;
+  padding: 0;
+  counter-reset: hop;
+}
+.remote__flow li {
+  position: relative;
+  display: grid;
+  gap: .25rem;
+  padding-top: .8rem;
+  border-top: 1px solid var(--ink);
+}
+.remote__flow .label { color: var(--muted); }
+.remote__flow b { font-family: var(--serif); font-weight: 400; font-size: var(--step-1); line-height: 1.15; }
+.remote__flow span:last-child { font-size: var(--step--1); color: var(--ink-2); }
+.remote__flow li + li::before {
+  content: "↓";
+  position: absolute;
+  top: -1.45rem;
+  left: 0;
+  font-family: var(--mono);
+  color: var(--accent);
+}
+
 /* ---------- Concept cards ---------- */
 .concepts__grid { display: grid; gap: 2.75rem; padding-top: 1rem; }
 .card { display: grid; gap: .75rem; align-content: start; }
@@ -937,6 +978,12 @@ p a, dd a { text-decoration: underline; text-decoration-thickness: 1px; text-und
   .project--split .project__links { grid-column: auto; }
   .chat { position: sticky; top: 90px; }
 
+  .remote__shots { grid-template-columns: 2.4fr 1fr 1fr; gap: 1.5rem; }
+  .remote__shot--laptop { grid-column: auto; }
+  .remote__flow { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .remote__flow li + li::before { content: "→"; top: -.15rem; left: -1.75rem; }
+  .remote__flow li { padding-right: .5rem; }
+
   .about { padding-block: 6rem 5rem; }
   .about__grid { grid-template-columns: 1.3fr 1fr; gap: 4rem; padding-top: 1.5rem; }
   .about__grid > div:last-child .about__sub { margin-top: .4rem; }
@@ -949,6 +996,11 @@ p a, dd a { text-decoration: underline; text-decoration-thickness: 1px; text-und
 @media (min-width: 960px) {
   .concepts__grid { grid-template-columns: repeat(3, 1fr); }
   .concepts__grid--2 { grid-template-columns: 1fr 1fr; }
+  /* one card on its own: picture left, words right */
+  .concepts__grid--solo { grid-template-columns: 1fr; }
+  .concepts__grid--solo .card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; }
+  .concepts__grid--solo .card > .frame { grid-column: 1; grid-row: 1 / span 8; align-self: start; margin-bottom: 0; }
+  .concepts__grid--solo .card > :not(.frame) { grid-column: 2; }
   .hero__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 3rem; }
   .hero__title { font-size: clamp(3.5rem, 1rem + 5.2vw, 6.5rem); }
   .collage { max-width: none; }
