@@ -19,28 +19,28 @@
 :root {
   color-scheme: light dark;
 
-  --paper: #f3eee6;
-  --paper-2: #ebe4d8;
-  --card: #fbf8f3;
-  --ink: #191512;
-  --ink-2: #3b342e;
-  --muted: #6a6258;
-  --rule: #d5ccbe;
-  --accent: #b5361b;
-  --accent-soft: rgb(181 54 27 / .1);
+  --paper: #f7f4ee;
+  --paper-2: #eee9df;
+  --card: #fdfbf7;
+  --ink: #14110f;
+  --ink-2: #37302a;
+  --muted: #615850;
+  --rule: #dcd4c7;
+  --accent: #bb3318;
+  --accent-soft: rgb(187 51 24 / .1);
   --on-accent: #fff8f0;
   --ok: #2f7a4a;
   --shadow: 0 1px 2px rgb(25 21 18 / .06), 0 24px 60px -28px rgb(25 21 18 / .35);
   --grain-opacity: .07;
 
   /* Games band: always dark */
-  --night: #12100e;
-  --night-2: #1c1815;
-  --night-ink: #efe7da;
-  --night-muted: #a59b8d;
-  --night-rule: #342d27;
-  --night-accent: #ff7a52;
-  --band-accent: #ff7a52;   /* accent on the inverted marquee band (dark band in light mode) */
+  --night: #0c0c0c;
+  --night-2: #181818;
+  --night-ink: #f1ede6;
+  --night-muted: #a29b91;
+  --night-rule: #2b2927;
+  --night-accent: #ff7650;
+  --band-accent: #ff7650;   /* accent on the inverted marquee band (dark band in light mode) */
 
   /* Fonts */
   --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
@@ -66,41 +66,41 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #151210;
-    --paper-2: #1e1916;
-    --card: #1b1714;
-    --ink: #eee6d8;
-    --ink-2: #cfc6b8;
-    --muted: #a3998b;
-    --rule: #342d27;
-    --accent: #ff7a52;
-    --band-accent: #b5361b;
-    --accent-soft: rgb(255 122 82 / .12);
+    --paper: #111111;
+    --paper-2: #1a1a1a;
+    --card: #171717;
+    --ink: #f1ede6;
+    --ink-2: #d0cbc3;
+    --muted: #9d978e;
+    --rule: #2b2927;
+    --accent: #ff7650;
+    --band-accent: #bb3318;
+    --accent-soft: rgb(255 118 80 / .12);
     --on-accent: #1a0d07;
     --ok: #5cc887;
     --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 24px 60px -28px rgb(0 0 0 / .8);
     --grain-opacity: .05;
-    --night: #0c0a09;
-    --night-2: #171310;
+    --night: #0a0a0a;
+    --night-2: #151515;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #151210;
-  --paper-2: #1e1916;
-  --card: #1b1714;
-  --ink: #eee6d8;
-  --ink-2: #cfc6b8;
-  --muted: #a3998b;
-  --rule: #342d27;
-  --accent: #ff7a52;
-  --band-accent: #b5361b;
-  --accent-soft: rgb(255 122 82 / .12);
+  --paper: #111111;
+  --paper-2: #1a1a1a;
+  --card: #171717;
+  --ink: #f1ede6;
+  --ink-2: #d0cbc3;
+  --muted: #9d978e;
+  --rule: #2b2927;
+  --accent: #ff7650;
+  --band-accent: #bb3318;
+  --accent-soft: rgb(255 118 80 / .12);
   --on-accent: #1a0d07;
   --ok: #5cc887;
   --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 24px 60px -28px rgb(0 0 0 / .8);
   --grain-opacity: .05;
-  --night: #0c0a09;
-  --night-2: #171310;
+  --night: #0a0a0a;
+  --night-2: #151515;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -333,7 +333,7 @@ p a, dd a { text-decoration: underline; text-decoration-thickness: 1px; text-und
 .collage__card .label {
   position: absolute; left: .6rem; bottom: .6rem;
   padding: .2rem .55rem; border-radius: 999px;
-  background: rgb(18 16 14 / .78); color: #f3eee6;
+  background: rgb(14 14 14 / .78); color: #f7f4ee;
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
 .collage__card:nth-child(1) { --x: 0%;   --y: 4%;  --r: -6deg; --d: 6;  z-index: 1; left: 0;   top: 0; }
@@ -529,16 +529,16 @@ p a, dd a { text-decoration: underline; text-decoration-thickness: 1px; text-und
   --paper-2: var(--night-2);
   --card: var(--night-2);
   --ink: var(--night-ink);
-  --ink-2: #cdc4b6;
+  --ink-2: #d0cbc3;
   --muted: var(--night-muted);
   --rule: var(--night-rule);
   --accent: var(--night-accent);
-  --accent-soft: rgb(255 122 82 / .12);
+  --accent-soft: rgb(255 118 80 / .12);
   --on-accent: #1a0d07;
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(1200px 500px at 85% 0%, rgb(255 122 82 / .10), transparent 70%),
+    radial-gradient(1200px 500px at 85% 0%, rgb(255 118 80 / .10), transparent 70%),
     radial-gradient(900px 500px at 0% 45%, rgb(80 120 160 / .08), transparent 70%),
     var(--night);
   color: var(--ink);
@@ -655,7 +655,7 @@ p a, dd a { text-decoration: underline; text-decoration-thickness: 1px; text-und
 }
 
 /* Game gallery: one large shot, the rest as thumbnails; each opens full size */
-.project__shot--game { aspect-ratio: 16 / 9; background: #0d0b0a; border-color: #0d0b0a; box-shadow: 0 30px 80px -40px rgb(0 0 0 / .9); }
+.project__shot--game { aspect-ratio: 16 / 9; background: #0b0b0b; border-color: #0b0b0b; box-shadow: 0 30px 80px -40px rgb(0 0 0 / .9); }
 .shot-link { display: block; height: 100%; position: relative; overflow: hidden; cursor: zoom-in; }
 .shot-link:focus-visible { outline-offset: -4px; }
 .shot-link img { transition: transform .6s var(--ease-out), opacity .2s ease; }
@@ -668,23 +668,23 @@ p a, dd a { text-decoration: underline; text-decoration-thickness: 1px; text-und
   list-style: none;
   padding: 0;
 }
-.gallery .shot-link { aspect-ratio: 16 / 9; border-radius: 6px; background: #0d0b0a; }
+.gallery .shot-link { aspect-ratio: 16 / 9; border-radius: 6px; background: #0b0b0b; }
 .gallery--3 .shot-link { aspect-ratio: 16 / 10; border: 1px solid var(--rule); }
 .gallery img { width: 100%; height: 100%; object-fit: cover; }
 .gallery__note { margin-top: .6rem; color: var(--muted); }
 /* A short muted clip in place of the lead shot; poster first, plays when on screen */
 .project__shot--video { position: relative; overflow: hidden; }
-.project__shot--video video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0d0b0a; }
+.project__shot--video video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0b0b0b; }
 .clip-toggle {
   position: absolute; right: .75rem; bottom: .75rem;
   display: inline-flex; align-items: center; gap: .4rem;
   padding: .35rem .7rem; border: 1px solid rgb(255 255 255 / .35); border-radius: 999px;
-  background: rgb(13 11 10 / .72); color: #f3eee6;
+  background: rgb(12 12 12 / .72); color: #f7f4ee;
   font: inherit; font-family: var(--mono); font-size: var(--step--2); letter-spacing: .04em; text-transform: uppercase;
   cursor: pointer;
 }
 .clip-toggle:hover { background: rgb(13 11 10 / .9); }
-.clip-toggle:focus-visible { outline: 2px solid #f3eee6; outline-offset: 2px; }
+.clip-toggle:focus-visible { outline: 2px solid #f7f4ee; outline-offset: 2px; }
 
 .lightbox {
   width: min(100vw - 2rem, 1600px);
@@ -699,7 +699,7 @@ p a, dd a { text-decoration: underline; text-decoration-thickness: 1px; text-und
 }
 .lightbox::backdrop { background: rgb(8 7 6 / .97); }
 .lightbox figure { display: grid; gap: .75rem; }
-.lightbox img { width: 100%; height: auto; max-height: calc(100vh - 7rem); object-fit: contain; background: #0d0b0a; }
+.lightbox img { width: 100%; height: auto; max-height: calc(100vh - 7rem); object-fit: contain; background: #0b0b0b; }
 .lightbox figcaption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: var(--step--1); }
 .lightbox__count { color: #a59c8f; white-space: nowrap; }
 .lightbox__bar { display: flex; align-items: center; gap: .5rem; }
@@ -714,7 +714,7 @@ p a, dd a { text-decoration: underline; text-decoration-thickness: 1px; text-und
   cursor: pointer;
 }
 .lightbox button:hover { border-color: #eee6d8; }
-.lightbox button:focus-visible { outline: 2px solid #ff7a52; outline-offset: 2px; }
+.lightbox button:focus-visible { outline: 2px solid #ff7650; outline-offset: 2px; }
 
 /* Split project (text + visual) */
 .project--split { display: grid; gap: 2.5rem; }
@@ -730,7 +730,7 @@ p a, dd a { text-decoration: underline; text-decoration-thickness: 1px; text-und
   border-radius: 28px;
   overflow: hidden;
   background: linear-gradient(180deg, #9db8de, #7f9fcf);
-  border: 8px solid #1d1b1a;
+  border: 8px solid #1b1b1b;
   box-shadow: var(--shadow);
   color: #111;
   font-family: var(--sans);
@@ -764,7 +764,7 @@ p a, dd a { text-decoration: underline; text-decoration-thickness: 1px; text-und
   opacity: .85;
 }
 .chat__menu { width: 100%; border-top: 1px solid rgb(0 0 0 / .2); }
-.chat > figcaption { padding: .6rem 1rem; background: #1d1b1a; color: #bdb3a6; text-align: center; }
+.chat > figcaption { padding: .6rem 1rem; background: #1b1b1b; color: #b9b3aa; text-align: center; }
 
 /* ---------- Concept cards ---------- */
 .concepts__grid { display: grid; gap: 2.75rem; padding-top: 1rem; }

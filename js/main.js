@@ -464,7 +464,7 @@ var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matche
   var R = 160;                         // cursor swirl radius
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   var w = 0, h = 0, cw = 0, n = 0, t = 0, raf = 0, last = 0, frame = 0;
-  var color = "255,122,82", styles = [];
+  var color = "187,51,24", styles = [];
   var mx = -9999, my = -9999, sx = -9999, sy = -9999, pull = 0, pullTarget = 0;
   var lastScrollY = window.scrollY, drift = 0;
 
