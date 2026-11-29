@@ -473,27 +473,26 @@
           <h3 id="p7" class="project__title">Mahabharat <em>The Epic of Dharma</em></h3>
         </header>
         <div class="game-gallery" data-gallery>
-          <figure class="project__shot project__shot--game">
-            <a class="shot-link" href="/assets/mb-agneyastra-1600.webp" data-caption="Agneyastra: Arjuna's fire astra bursts over the charging Kaurava line.">
-              <img src="/assets/mb-agneyastra-800.webp"
-                   srcset="/assets/mb-agneyastra-800.webp 800w, /assets/mb-agneyastra-1600.webp 1600w"
-                   sizes="(min-width: 1264px) 1200px, calc(100vw - 2 * var(--gutter))"
-                   width="1600" height="900" loading="lazy" decoding="async"
-                   alt="A dome of fire bursts over a line of Kaurava soldiers on a dusty battlefield, with Arjuna's health and Tejas bars and a row of nine astra slots along the bottom.">
-            </a>
+          <figure class="project__shot project__shot--game project__shot--video" data-clip>
+            <video muted loop playsinline controls preload="none" width="1280" height="720"
+                   poster="/assets/mb-reel-poster-1280.webp"
+                   aria-label="A 17-second muted clip: Arjuna on the Kurukshetra battlefield draws the Gandiva, then charges and releases the Agneyastra, Aindrastra and Pashupatastra as the Kaurava lines advance.">
+              <source src="/assets/mb-reel.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="clip-toggle" hidden>Play clip</button>
           </figure>
           <ul class="gallery gallery--3" aria-label="More screenshots from Mahabharat">
+            <li><a class="shot-link" href="/assets/mb-agneyastra-1600.webp" data-caption="Agneyastra: Arjuna's fire astra bursts over the charging Kaurava line.">
+              <img src="/assets/mb-agneyastra-800.webp" width="800" height="450" loading="lazy" decoding="async"
+                   alt="A dome of fire bursts over a line of Kaurava soldiers on a dusty battlefield, with Arjuna's health and Tejas bars and a row of nine astra slots along the bottom."></a></li>
             <li><a class="shot-link" href="/assets/mb-split-1280.webp" data-caption="Two-player duel on one screen: keyboard and mouse, one pad each, or two pads.">
               <img src="/assets/mb-split-800.webp" width="800" height="450" loading="lazy" decoding="async"
                    alt="Split-screen duel: Arjuna on the left, Drona on the right being knocked down as the Agneyastra strikes him."></a></li>
-            <li><a class="shot-link" href="/assets/mb-pashupata-1600.webp" data-caption="Pashupatastra: Krishna steadies Arjuna as the line breaks.">
-              <img src="/assets/mb-pashupata-800.webp" width="800" height="450" loading="lazy" decoding="async"
-                   alt="A column of violet light rises behind Arjuna as Krishna says: Partha, keep your mind on the target, not the outcome."></a></li>
             <li><a class="shot-link" href="/assets/mb-sudarshana-1600.webp" data-caption="Krishna's Sudarshana Chakra in flight.">
               <img src="/assets/mb-sudarshana-800.webp" width="800" height="450" loading="lazy" decoding="async"
                    alt="A spinning golden discus of fire flies low over the desert battlefield."></a></li>
           </ul>
-          <p class="gallery__note label">Captured in game on a laptop (Intel Iris Xe, OpenGL 3.3). Plays on Xbox, PlayStation and Switch-style controllers.</p>
+          <p class="gallery__note label">Captured in game on a laptop (Intel Iris Xe, OpenGL 3.3). The clip is muted. Plays on Xbox, PlayStation and Switch-style controllers.</p>
         </div>
         <div class="project__info">
           <p class="project__lede">Play the Indian epic as any of 25 characters. Explore 13 locations, help local people and fight through the 18-day war.</p>
