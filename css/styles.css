@@ -672,6 +672,19 @@ p a, dd a { text-decoration: underline; text-decoration-thickness: 1px; text-und
 .gallery--3 .shot-link { aspect-ratio: 16 / 10; border: 1px solid var(--rule); }
 .gallery img { width: 100%; height: 100%; object-fit: cover; }
 .gallery__note { margin-top: .6rem; color: var(--muted); }
+/* A short muted clip in place of the lead shot; poster first, plays when on screen */
+.project__shot--video { position: relative; overflow: hidden; }
+.project__shot--video video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0d0b0a; }
+.clip-toggle {
+  position: absolute; right: .75rem; bottom: .75rem;
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .35rem .7rem; border: 1px solid rgb(255 255 255 / .35); border-radius: 999px;
+  background: rgb(13 11 10 / .72); color: #f3eee6;
+  font: inherit; font-family: var(--mono); font-size: var(--step--2); letter-spacing: .04em; text-transform: uppercase;
+  cursor: pointer;
+}
+.clip-toggle:hover { background: rgb(13 11 10 / .9); }
+.clip-toggle:focus-visible { outline: 2px solid #f3eee6; outline-offset: 2px; }
 
 .lightbox {
   width: min(100vw - 2rem, 1600px);

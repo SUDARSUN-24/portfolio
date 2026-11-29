@@ -875,3 +875,35 @@ var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matche
   }, { passive: true });
   frame();
 })();
+
+// Game clips: muted loops that play only while on screen, never with reduced motion, and can be paused.
+(function () {
+  var clips = document.querySelectorAll("[data-clip]");
+  Array.prototype.forEach.call(clips, function (fig) {
+    var v = fig.querySelector("video");
+    var btn = fig.querySelector(".clip-toggle");
+    if (!v || !btn) return;
+    var userPaused = !!reduceMotion;
+    v.controls = false; // our own Play/Pause button replaces the native bar
+    function label() {
+      var playing = !v.paused;
+      btn.textContent = playing ? "Pause clip" : "Play clip";
+      btn.setAttribute("aria-pressed", playing ? "false" : "true");
+    }
+    btn.hidden = false;
+    btn.addEventListener("click", function () {
+      if (v.paused) { userPaused = false; v.play().catch(function () {}); }
+      else { userPaused = true; v.pause(); }
+    });
+    v.addEventListener("play", label);
+    v.addEventListener("pause", label);
+    label();
+    if (!("IntersectionObserver" in window)) { if (!userPaused) v.play().catch(function () {}); return; }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && !userPaused) v.play().catch(function () {});
+        else if (!e.isIntersecting && !v.paused) v.pause();
+      });
+    }, { threshold: 0.35 }).observe(fig);
+  });
+})();
