@@ -766,7 +766,7 @@ p a, dd a { text-decoration: underline; text-decoration-thickness: 1px; text-und
 .chat__menu { width: 100%; border-top: 1px solid rgb(0 0 0 / .2); }
 .chat > figcaption { padding: .6rem 1rem; background: #1b1b1b; color: #b9b3aa; text-align: center; }
 
-/* ---------- Jarvis: laptop + phone screenshots, and how the phone gets in ---------- */
+/* ---------- Vedant: laptop + phone screenshots, and how the phone gets in ---------- */
 .remote__shots { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; align-items: end; }
 .remote__shot { display: grid; gap: .7rem; align-content: end; }
 .remote__shot--laptop { grid-column: 1 / -1; }
