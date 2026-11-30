@@ -409,9 +409,9 @@
         <div class="project__info">
           <p class="project__lede">A voice assistant for my Windows laptop that I can also use from my phone, anywhere. Ask it to do something and it does it: add a Trello card, ask Claude a question, message a friend.</p>
           <dl class="project__meta">
-            <div><dt class="label">Tests</dt><dd>101 automated tests, including a real Chrome driven by a scripted model to check nothing is sent without a yes</dd></div>
+            <div><dt class="label">Tests</dt><dd>112 automated tests, including a real Chrome driven by a scripted model to check nothing is sent without a yes</dd></div>
             <div><dt class="label">From anywhere</dt><dd>Phone to laptop through Tailscale over https. QR pairing with a secret key, a lockout after 5 wrong keys, and voice from the phone's mic turned into text on the laptop</dd></div>
-            <div><dt class="label">Does it for you</dt><dd>Works in its own Chrome window by reading each page's buttons and text: Trello, Claude or ChatGPT, WhatsApp, Messenger, Discord. LINE by reading the screen.</dd></div>
+            <div><dt class="label">Does it for you</dt><dd>Works in its own Chrome window by reading each page's buttons and text: Trello, Claude or ChatGPT, WhatsApp, Messenger, Discord. LINE by reading the screen. Its browser also opens on the phone at phone size, so I can log in to a site from anywhere and type the password myself.</dd></div>
             <div><dt class="label">Runs free</dt><dd>Wake word and speech-to-text on the laptop (Whisper), Gemini's free tier for thinking</dd></div>
             <div><dt class="label">Role</dt><dd>Solo: design, code, tests</dd></div>
             <div><dt class="label">Built with</dt><dd><ul class="tags" role="list"><li>Python</li><li>Gemini API</li><li>faster-whisper</li><li>Playwright</li><li>Tailscale</li><li>tkinter</li></ul></dd></div>
@@ -425,8 +425,8 @@
           <dl class="case__body">
             <div><dt class="label">Problem</dt><dd>I wanted to use my laptop when I'm not at it: start a task from the bus, answer the assistant's questions, see the screen. Opening a port to the internet would let anyone try to take control.</dd></div>
             <div><dt class="label">Decision</dt><dd>Put the phone and laptop on Tailscale, a private network of only my own devices, and serve Jarvis there over https. Let the assistant work in its own browser by reading page elements instead of guessing from pixels, and stop for a yes before anything final.</dd></div>
-            <div><dt class="label">Trade-off</dt><dd>The phone needs the Tailscale app switched on, and the laptop must be awake (it stays on with the lid shut while charging). Each browser step uses one free Gemini request, so one task costs about 3 to 20 of the daily allowance.</dd></div>
-            <div><dt class="label">Result</dt><dd>With the real Gemini, it added a card to a practice board in 10 seconds and looked up a fact on Wikipedia in 4. Requests that come through the https link can never open the pairing page.</dd></div>
+            <div><dt class="label">Trade-off</dt><dd>The phone needs the Tailscale app switched on, and the laptop must be awake (it stays on with the lid shut while charging). To save the free Gemini allowance, the model can send up to 4 steps in one request, which brings a task down to about 2 to 10 requests. A batch stops at the first step that fails, and a send still waits for a yes.</dd></div>
+            <div><dt class="label">Result</dt><dd>With the real Gemini, it added a card to a practice board in 8 seconds using 3 requests, and looked up a fact on Wikipedia in 6. Requests that come through the https link can never open the pairing page.</dd></div>
           </dl>
         </details>
       </article>
