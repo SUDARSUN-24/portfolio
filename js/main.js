@@ -131,7 +131,7 @@ var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
   var group = document.querySelector(".filters");
   if (!group) return;
   var chips = group.querySelectorAll(".chip");
-  var rows = document.querySelectorAll(".index__list > li");
+  var rows = document.querySelectorAll(".tiles > li");
   group.hidden = false;
   group.addEventListener("click", function (e) {
     var chip = e.target.closest(".chip");
@@ -142,91 +142,283 @@ var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
   });
 })();
 
-// Index: a screenshot follows the cursor over each project row (mouse only).
+// Picture viewer. In each project the thumbnails swap the big picture (and
+// can bring back the gameplay clip); the big picture opens full size in a
+// dialog that steps through that project's pictures. Without JS every
+// thumbnail is a plain link to the full-size image.
 (function () {
-  var img = document.querySelector(".index__preview");
-  if (!img || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  img.hidden = false;
+  var galleries = document.querySelectorAll("[data-gallery]");
+  if (!galleries.length) return;
+  var hasDialog = typeof HTMLDialogElement === "function";
+  var dlg, dImg, dText, dCount, list = [], current = 0, opener = null;
 
-  document.querySelectorAll(".index__row").forEach(function (row) {
-    var src = row.getAttribute("data-preview");
-    if (!src) return;
-    row.addEventListener("mouseenter", function () {
-      if (img.getAttribute("src") !== src) img.src = src;
-      img.classList.add("is-on");
+  if (hasDialog) {
+    dlg = document.createElement("dialog");
+    dlg.className = "lightbox";
+    dlg.setAttribute("aria-label", "Screenshot viewer");
+    dlg.innerHTML =
+      '<figure><img alt="" decoding="async"><figcaption><span class="lightbox__text"></span>' +
+      '<span class="lightbox__bar"><span class="lightbox__count mono"></span>' +
+      '<button type="button" data-step="-1" aria-label="Previous screenshot">←</button>' +
+      '<button type="button" data-step="1" aria-label="Next screenshot">→</button>' +
+      '<button type="button" data-close aria-label="Close" autofocus>✕</button></span></figcaption></figure>';
+    document.body.appendChild(dlg);
+    dImg = dlg.querySelector("img");
+    dText = dlg.querySelector(".lightbox__text");
+    dCount = dlg.querySelector(".lightbox__count");
+    dlg.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t === dlg || t.hasAttribute("data-close")) { dlg.close(); return; }
+      var step = t.getAttribute("data-step");
+      if (step) show(current + Number(step));
     });
-    row.addEventListener("mouseleave", function () { img.classList.remove("is-on"); });
-    row.addEventListener("mousemove", function (e) {
-      var x = Math.min(e.clientX + 28, window.innerWidth - img.offsetWidth - 16);
-      var y = Math.max(16, Math.min(e.clientY - img.offsetHeight / 2, window.innerHeight - img.offsetHeight - 16));
-      img.style.setProperty("--x", x + "px");
-      img.style.setProperty("--y", y + "px");
+    dlg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") show(current + 1);
+      if (e.key === "ArrowLeft") show(current - 1);
+    });
+    dlg.addEventListener("close", function () {
+      dImg.removeAttribute("src");
+      if (opener) opener.focus();
+    });
+  }
+  function show(i) {
+    current = (i + list.length) % list.length;
+    var it = list[current];
+    dImg.src = it.big;
+    dImg.alt = it.alt;
+    dText.textContent = it.caption;
+    dCount.textContent = (current + 1) + " / " + list.length;
+  }
+  function openBox(items, i, from) { list = items; opener = from; show(i); dlg.showModal(); }
+  function plainClick(e) { return e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0; } // let "open in new tab" work
+  function fromLink(a) {
+    var im = a.querySelector("img");
+    return { big: a.getAttribute("href"), thumb: im ? im.getAttribute("src") : a.getAttribute("href"), alt: im ? im.alt : "", caption: a.getAttribute("data-caption") || "" };
+  }
+
+  galleries.forEach(function (g) {
+    var stage = g.querySelector(".stage");
+    var strip = g.querySelector(".gallery");
+
+    // Galleries without a big picture (Vedant's laptop and phones): each opens the viewer.
+    if (!stage || !strip) {
+      var own = Array.prototype.slice.call(g.querySelectorAll(".shot-link"));
+      var ownItems = own.map(fromLink);
+      own.forEach(function (a, i) {
+        a.addEventListener("click", function (e) {
+          if (!hasDialog || plainClick(e)) return;
+          e.preventDefault();
+          openBox(ownItems, i, a);
+        });
+      });
+      return;
+    }
+
+    var video = stage.querySelector("video");
+    var holder = stage.querySelector(".shot-link");
+    var items = [];
+    if (video) items.push({ video: true, thumb: video.getAttribute("poster"), alt: "", caption: "Gameplay clip, muted." });
+    if (holder) items.push(fromLink(holder));
+    Array.prototype.forEach.call(strip.querySelectorAll(".shot-link"), function (a) { items.push(fromLink(a)); });
+
+    if (!holder) {                       // a clip stage: pictures show on top of the video
+      holder = document.createElement("a");
+      holder.className = "shot-link stage__img";
+      holder.hidden = true;
+      holder.innerHTML = '<img alt="" decoding="async">';
+      stage.appendChild(holder);
+    }
+    var sImg = holder.querySelector("img");
+
+    var ul = document.createElement("ul");
+    ul.className = "thumbs";
+    ul.setAttribute("role", "list");
+    ul.setAttribute("aria-label", (strip.getAttribute("aria-label") || "Screenshots").replace("More screenshots", "Screenshots"));
+    var cap = document.createElement("p");
+    cap.className = "stage__cap";
+    cap.setAttribute("aria-live", "polite");
+
+    var sel = 0;
+    var buttons = items.map(function (it, i) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "thumb";
+      b.setAttribute("aria-label", it.video ? "Show the gameplay clip" : "Show: " + it.caption);
+      b.setAttribute("aria-pressed", String(i === 0));
+      b.innerHTML = '<img alt="" loading="lazy" decoding="async">' + (it.video ? '<span class="thumb__badge label" aria-hidden="true">▶ Clip</span>' : "");
+      b.firstChild.src = it.thumb;
+      b.addEventListener("click", function () { select(i); });
+      b.addEventListener("pointerenter", function () { if (!it.video) { var pre = new Image(); pre.src = it.big; } }, { once: true });
+      li.appendChild(b);
+      ul.appendChild(li);
+      return b;
+    });
+    strip.parentNode.replaceChild(ul, strip);
+    ul.parentNode.insertBefore(cap, ul.nextSibling);
+    cap.textContent = items[0].caption;
+
+    function select(i) {
+      if (i === sel) return;
+      sel = i;
+      var it = items[i];
+      buttons.forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === i)); });
+      cap.textContent = it.caption;
+      if (it.video) {
+        holder.hidden = true;
+        stage.removeAttribute("data-still");
+        video.play().catch(function () {});
+        return;
+      }
+      if (video) { video.pause(); stage.setAttribute("data-still", ""); }
+      holder.hidden = false;
+      holder.href = it.big;
+      holder.setAttribute("data-caption", it.caption);
+      sImg.removeAttribute("srcset");
+      sImg.removeAttribute("sizes");
+      sImg.removeAttribute("loading");
+      sImg.alt = it.alt;
+      if (sImg.getAttribute("src") !== it.big) {
+        stage.classList.add("is-loading");
+        sImg.onload = sImg.onerror = function () { stage.classList.remove("is-loading"); };
+        sImg.src = it.big;
+      }
+    }
+
+    // Arrow keys move along the thumbnails.
+    ul.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      var n = (sel + (e.key === "ArrowRight" ? 1 : -1) + items.length) % items.length;
+      select(n);
+      buttons[n].focus();
+    });
+
+    // The big picture opens the full-size viewer at the same picture.
+    holder.addEventListener("click", function (e) {
+      if (!hasDialog || plainClick(e)) return;
+      e.preventDefault();
+      var pics = items.filter(function (x) { return !x.video; });
+      openBox(pics, Math.max(0, pics.indexOf(items[sel])), holder);
     });
   });
 })();
 
-// Galleries: open a screenshot full size in a dialog (without JS the link opens the image).
-// Each gallery steps through its own screenshots.
+// Tabs in each project: Highlights / Case study (and Try it for Khun Chuay).
+// Without JS all panels show one after another under their own headings.
 (function () {
-  var galleries = document.querySelectorAll("[data-gallery]");
-  if (!galleries.length || typeof HTMLDialogElement !== "function") return;
-
-  var dlg = document.createElement("dialog");
-  dlg.className = "lightbox";
-  dlg.setAttribute("aria-label", "Screenshot viewer");
-  dlg.innerHTML =
-    '<figure><img alt="" decoding="async"><figcaption><span class="lightbox__text"></span>' +
-    '<span class="lightbox__bar"><span class="lightbox__count mono"></span>' +
-    '<button type="button" data-step="-1" aria-label="Previous screenshot">←</button>' +
-    '<button type="button" data-step="1" aria-label="Next screenshot">→</button>' +
-    '<button type="button" data-close aria-label="Close" autofocus>✕</button></span></figcaption></figure>';
-  document.body.appendChild(dlg);
-
-  var img = dlg.querySelector("img");
-  var text = dlg.querySelector(".lightbox__text");
-  var count = dlg.querySelector(".lightbox__count");
-  var links = [];
-  var current = 0;
-  var opener = null;
-
-  function show(i) {
-    current = (i + links.length) % links.length;
-    var a = links[current];
-    var thumb = a.querySelector("img");
-    img.src = a.getAttribute("href");
-    img.alt = thumb ? thumb.alt : "";
-    text.textContent = a.getAttribute("data-caption") || "";
-    count.textContent = (current + 1) + " / " + links.length;
-  }
-
-  galleries.forEach(function (g) {
-    var own = Array.prototype.slice.call(g.querySelectorAll(".shot-link"));
-    own.forEach(function (a, i) {
-      a.addEventListener("click", function (e) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // let "open in new tab" work
-        e.preventDefault();
-        links = own;
-        opener = a;
-        show(i);
-        dlg.showModal();
-      });
+  document.querySelectorAll("[data-tabs]").forEach(function (box, bi) {
+    var panels = Array.prototype.filter.call(box.children, function (c) { return c.classList.contains("tab"); });
+    if (panels.length < 2) return;
+    var art = box.closest("article");
+    var base = art && art.id ? art.id : "tabs-" + bi;
+    var title = art && art.querySelector("h3");
+    var bar = document.createElement("div");
+    bar.className = "tabs__list";
+    bar.setAttribute("role", "tablist");
+    bar.setAttribute("aria-label", (title ? title.textContent.replace(/\s+/g, " ").trim() : "Project") + ": details");
+    var ink = document.createElement("span");
+    ink.className = "tabs__ink";
+    ink.setAttribute("aria-hidden", "true");
+    var tabs = panels.map(function (p, i) {
+      var h = p.querySelector(".tab__title");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tabs__tab";
+      b.setAttribute("role", "tab");
+      b.id = base + "-tab-" + i;
+      p.id = base + "-panel-" + i;
+      b.setAttribute("aria-controls", p.id);
+      b.textContent = h ? h.textContent : "Part " + (i + 1);
+      p.setAttribute("role", "tabpanel");
+      p.setAttribute("aria-labelledby", b.id);
+      p.tabIndex = 0;
+      if (h) h.hidden = true;
+      b.addEventListener("click", function () { select(i, false); });
+      bar.appendChild(b);
+      return b;
     });
-  });
+    bar.appendChild(ink);
+    box.insertBefore(bar, box.firstChild);
+    box.classList.add("is-ready");
 
-  dlg.addEventListener("click", function (e) {
-    var t = e.target;
-    if (t === dlg || t.hasAttribute("data-close")) { dlg.close(); return; }
-    var step = t.getAttribute("data-step");
-    if (step) show(current + Number(step));
+    var cur = -1;
+    function moveInk() {
+      var b = tabs[cur];
+      if (!b) return;
+      ink.style.width = (b.offsetWidth - (cur === 0 ? 0 : 0)) + "px";
+      ink.style.translate = b.offsetLeft + "px 0";
+    }
+    function select(i, focus) {
+      if (i === cur) { if (focus) tabs[i].focus(); return; }
+      cur = i;
+      tabs.forEach(function (b, k) {
+        var on = k === i;
+        b.setAttribute("aria-selected", String(on));
+        b.tabIndex = on ? 0 : -1;
+        panels[k].hidden = !on;
+        panels[k].classList.remove("is-in");
+      });
+      if (!reduceMotion) { void panels[i].offsetWidth; panels[i].classList.add("is-in"); }
+      moveInk();
+      if (focus) tabs[i].focus();
+    }
+    bar.addEventListener("keydown", function (e) {
+      var n;
+      if (e.key === "ArrowRight") n = (cur + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") n = (cur - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") n = 0;
+      else if (e.key === "End") n = tabs.length - 1;
+      else return;
+      e.preventDefault();
+      select(n, true);
+    });
+    select(0, false);
+    window.addEventListener("resize", moveInk);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInk);
   });
-  dlg.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowRight") show(current + 1);
-    if (e.key === "ArrowLeft") show(current - 1);
+})();
+
+// Colour rail on wide screens: one dot per project in its own colour; the
+// project you are reading grows into a bar. Hover shows the name.
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  var projects = Array.prototype.slice.call(document.querySelectorAll("article.project, article.card"));
+  if (!projects.length) return;
+  var nav = document.createElement("nav");
+  nav.className = "rail";
+  nav.setAttribute("aria-label", "Projects on this page");
+  var ol = document.createElement("ol");
+  ol.setAttribute("role", "list");
+  var byId = {};
+  projects.forEach(function (p) {
+    var tile = document.querySelector('.tile[href="#' + p.id + '"] .tile__name');
+    var li = document.createElement("li");
+    var c = p.style.getPropertyValue("--p");
+    if (c) li.style.setProperty("--p", c);
+    var a = document.createElement("a");
+    a.href = "#" + p.id;
+    a.innerHTML = "<span></span><i></i>";
+    a.firstChild.textContent = tile ? tile.textContent : p.id;
+    li.appendChild(a);
+    ol.appendChild(li);
+    byId[p.id] = a;
   });
-  dlg.addEventListener("close", function () {
-    img.removeAttribute("src");
-    if (opener) opener.focus();
-  });
+  nav.appendChild(ol);
+  document.body.appendChild(nav);
+  var active = null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) active = e.target.id;
+      else if (active === e.target.id) active = null;
+    });
+    Object.keys(byId).forEach(function (id) {
+      if (id === active) byId[id].setAttribute("aria-current", "location");
+      else byId[id].removeAttribute("aria-current");
+    });
+    nav.classList.toggle("is-on", !!active);
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  projects.forEach(function (p) { io.observe(p); });
 })();
 
 // "Copy email" button.
@@ -341,8 +533,8 @@ var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matche
   var items = [];
   function add(group, title, hint, run) { items.push({ group: group, title: title, hint: hint, run: run }); }
 
-  document.querySelectorAll(".index__row").forEach(function (a) {
-    add("Projects", a.querySelector(".index__name").textContent, a.querySelector(".index__type").textContent,
+  document.querySelectorAll(".tile").forEach(function (a) {
+    add("Projects", a.querySelector(".tile__name").textContent, a.querySelector(".tile__type").textContent,
       function () { location.hash = a.getAttribute("href"); });
   });
   [["Work", "#work"], ["Games", "#games"], ["About", "#about"], ["How I use AI", "#ai"], ["Contact", "#contact"]].forEach(function (s) {
@@ -647,11 +839,12 @@ var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matche
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", function () { ring.classList.remove("is-on"); });
   document.addEventListener("pointerover", function (e) {
-    var t = e.target.closest && e.target.closest(".shot-link, .collage__card, .index__row, a, button, summary, select, input, label");
+    var t = e.target.closest && e.target.closest(".shot-link, .collage__card, .tile, .thumb, a, button, summary, select, input, label");
     ring.classList.toggle("is-big", !!t);
     var text = "";
     if (t && t.matches(".shot-link")) text = "View";
-    else if (t && t.matches(".collage__card, .index__row")) text = "Open";
+    else if (t && t.matches(".collage__card, .tile")) text = "Open";
+    else if (t && t.matches(".thumb")) text = "Show";
     label.textContent = text;
     ring.classList.toggle("has-label", !!text);
   });
@@ -783,7 +976,7 @@ var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matche
 
   // 2. Ledes: words light up one by one as you scroll through them.
   var ledes = [];
-  document.querySelectorAll(".project__lede, .about__lede, .ai__lede, .chapter__note").forEach(function (el) {
+  document.querySelectorAll(".about__lede, .ai__lede, .chapter__note").forEach(function (el) {
     var n = split(el, "words");
     el.classList.add("scrub");
     ledes.push({ el: el, words: el.querySelectorAll(".sw"), n: n, lit: -1 });
@@ -796,7 +989,7 @@ var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matche
     stagger(p.querySelectorAll(".tags li"));
     stagger(p.querySelectorAll(".gallery li"));
   });
-  var idx = document.querySelector(".index__list");
+  var idx = document.querySelector(".tiles");
   if (idx && idx.getBoundingClientRect().top > vh) {
     stagger(idx.children);
     idx.classList.add("stagger");
@@ -807,7 +1000,7 @@ var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matche
   }
 
   // 4. Screenshots drift inside their frames (parallax).
-  var shots = Array.prototype.slice.call(document.querySelectorAll(".project .frame:not(.frame--small) > img, .project .frame .shot-link img, .project__shot--game img"));
+  var shots = []; // the big pictures swap on click, so they no longer drift
   shots.forEach(function (img) { img.classList.add("para"); });
 
   // 5. Headings lean with scroll speed.
@@ -901,7 +1094,7 @@ var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matche
     if (!("IntersectionObserver" in window)) { if (!userPaused) v.play().catch(function () {}); return; }
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting && !userPaused) v.play().catch(function () {});
+        if (e.isIntersecting && !userPaused && !fig.hasAttribute("data-still")) v.play().catch(function () {});
         else if (!e.isIntersecting && !v.paused) v.pause();
       });
     }, { threshold: 0.35 }).observe(fig);

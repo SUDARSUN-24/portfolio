@@ -121,7 +121,8 @@
       </ul>
     </div>
 
-    <!-- ============ INDEX ============ -->
+
+    <!-- ============ INDEX: a picture grid of all twelve projects ============ -->
     <section class="index wrap" id="work" aria-labelledby="work-title">
       <div class="kicker">
         <h2 id="work-title" class="label">All work</h2>
@@ -134,48 +135,61 @@
         <button type="button" class="chip label" data-filter="games" aria-pressed="false">Games <span>3</span></button>
         <button type="button" class="chip label" data-filter="concept" aria-pressed="false">Concept sites <span>3</span></button>
       </div>
-      <ol class="index__list" role="list">
-        <li data-cat="web"><a class="index__row" href="#siam-library" data-preview="/assets/library-home-800.webp">
-          <span class="index__no label">01</span><span class="index__name">Siam Library</span>
-          <span class="index__type label">Full-stack · university</span><span class="index__year label">2026</span></a></li>
-        <li data-cat="web"><a class="index__row" href="#canteenflow" data-preview="/assets/canteenflow-home2-800.webp">
-          <span class="index__no label">02</span><span class="index__name">CanteenFlow</span>
-          <span class="index__type label">Full-stack · solo</span><span class="index__year label">2026</span></a></li>
-        <li data-cat="web"><a class="index__row" href="#resonance" data-preview="/assets/resonance-800.webp">
-          <span class="index__no label">03</span><span class="index__name">Resonance</span>
-          <span class="index__type label">Voice studio · web app</span><span class="index__year label">2026</span></a></li>
-        <li data-cat="web"><a class="index__row" href="#velonix" data-preview="/assets/velonix-800.webp">
-          <span class="index__no label">04</span><span class="index__name">Velonix Customs</span>
-          <span class="index__type label">3D web app</span><span class="index__year label">2026</span></a></li>
-        <li data-cat="tools"><a class="index__row" href="#vedant" data-preview="/assets/vedant-800.webp">
-          <span class="index__no label">05</span><span class="index__name">Vedant</span>
-          <span class="index__type label">AI assistant · phone remote</span><span class="index__year label">2026</span></a></li>
-        <li data-cat="tools"><a class="index__row" href="#khun-chuay" data-preview="/assets/khun-chuay-menu-800.webp">
-          <span class="index__no label">06</span><span class="index__name">Khun Chuay</span>
-          <span class="index__type label">LINE bot</span><span class="index__year label">2026</span></a></li>
-        <li data-cat="games"><a class="index__row" href="#whispers" data-preview="/assets/wotr-temple-800.webp">
-          <span class="index__no label">07</span><span class="index__name">Whispers of the River</span>
-          <span class="index__type label">3D horror · solo</span><span class="index__year label">2026</span></a></li>
-        <li data-cat="games"><a class="index__row" href="#mahabharat" data-preview="/assets/mb-agneyastra-800.webp">
-          <span class="index__no label">08</span><span class="index__name">Mahabharat</span>
-          <span class="index__type label">3D action RPG</span><span class="index__year label">2026</span></a></li>
-        <li data-cat="games"><a class="index__row" href="#isle-wood" data-preview="/assets/biw-news-800.webp">
-          <span class="index__no label">09</span><span class="index__name">Buried at Isle Wood</span>
-          <span class="index__type label">2D detective game</span><span class="index__year label">2026</span></a></li>
-        <li data-cat="concept"><a class="index__row" href="#sample-hotel" data-preview="/assets/sample-hotel-800.webp">
-          <span class="index__no label">10</span><span class="index__name">Sample Hotel</span>
-          <span class="index__type label">Concept site · booking</span><span class="index__year label">2026</span></a></li>
-        <li data-cat="concept"><a class="index__row" href="#sample-cafe" data-preview="/assets/sample-cafe-800.webp">
-          <span class="index__no label">11</span><span class="index__name">Sample Cafe</span>
-          <span class="index__type label">Concept site</span><span class="index__year label">2026</span></a></li>
-        <li data-cat="concept"><a class="index__row" href="#atelier-thorne" data-preview="/assets/atelier-thorne-800.webp">
-          <span class="index__no label">12</span><span class="index__name">Atelier Thorne</span>
-          <span class="index__type label">Concept site</span><span class="index__year label">2026</span></a></li>
+      <ol class="tiles" role="list">
+        <li data-cat="web" style="--p:#c8323c"><a class="tile" href="#siam-library">
+          <span class="tile__img"><img src="/assets/library-home-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="tile__meta label"><span class="tile__no">01</span><span class="tile__type">Full-stack · university</span></span>
+          <span class="tile__name">Siam Library</span></a></li>
+        <li data-cat="web" style="--p:#1f9d63"><a class="tile" href="#canteenflow">
+          <span class="tile__img"><img src="/assets/canteenflow-home2-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="tile__meta label"><span class="tile__no">02</span><span class="tile__type">Full-stack · solo</span></span>
+          <span class="tile__name">CanteenFlow</span></a></li>
+        <li data-cat="web" style="--p:#8b5cf6"><a class="tile" href="#resonance">
+          <span class="tile__img"><img src="/assets/resonance-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="tile__meta label"><span class="tile__no">03</span><span class="tile__type">Voice studio · web app</span></span>
+          <span class="tile__name">Resonance</span></a></li>
+        <li data-cat="web" style="--p:#c026d3"><a class="tile" href="#velonix">
+          <span class="tile__img"><img src="/assets/velonix-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="tile__meta label"><span class="tile__no">04</span><span class="tile__type">3D web app</span></span>
+          <span class="tile__name">Velonix Customs</span></a></li>
+        <li data-cat="tools" style="--p:#0ea5c6"><a class="tile" href="#vedant">
+          <span class="tile__img"><img src="/assets/vedant-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="tile__meta label"><span class="tile__no">05</span><span class="tile__type">AI assistant · phone remote</span></span>
+          <span class="tile__name">Vedant</span></a></li>
+        <li data-cat="tools" style="--p:#06c755"><a class="tile" href="#khun-chuay">
+          <span class="tile__img"><img src="/assets/khun-chuay-menu-800.webp" alt="" width="800" height="540" loading="lazy" decoding="async"></span>
+          <span class="tile__meta label"><span class="tile__no">06</span><span class="tile__type">LINE bot</span></span>
+          <span class="tile__name">Khun Chuay</span></a></li>
+        <li data-cat="games" style="--p:#4fb8a8"><a class="tile" href="#whispers">
+          <span class="tile__img"><img src="/assets/wotr-temple-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="tile__meta label"><span class="tile__no">07</span><span class="tile__type">3D horror · solo</span></span>
+          <span class="tile__name">Whispers of the River</span></a></li>
+        <li data-cat="games" style="--p:#f59e0b"><a class="tile" href="#mahabharat">
+          <span class="tile__img"><img src="/assets/mb-agneyastra-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="tile__meta label"><span class="tile__no">08</span><span class="tile__type">3D action RPG</span></span>
+          <span class="tile__name">Mahabharat</span></a></li>
+        <li data-cat="games" style="--p:#e2795a"><a class="tile" href="#isle-wood">
+          <span class="tile__img"><img src="/assets/biw-news-800.webp" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="tile__meta label"><span class="tile__no">09</span><span class="tile__type">2D detective game</span></span>
+          <span class="tile__name">Buried at Isle Wood</span></a></li>
+        <li data-cat="concept" style="--p:#0f9488"><a class="tile" href="#sample-hotel">
+          <span class="tile__img"><img src="/assets/sample-hotel-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="tile__meta label"><span class="tile__no">10</span><span class="tile__type">Concept site · booking</span></span>
+          <span class="tile__name">Sample Hotel</span></a></li>
+        <li data-cat="concept" style="--p:#b7793f"><a class="tile" href="#sample-cafe">
+          <span class="tile__img"><img src="/assets/sample-cafe-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="tile__meta label"><span class="tile__no">11</span><span class="tile__type">Concept site</span></span>
+          <span class="tile__name">Sample Cafe</span></a></li>
+        <li data-cat="concept" style="--p:#3b5bdb"><a class="tile" href="#atelier-thorne">
+          <span class="tile__img"><img src="/assets/atelier-thorne-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="tile__meta label"><span class="tile__no">12</span><span class="tile__type">Concept site</span></span>
+          <span class="tile__name">Atelier Thorne</span></a></li>
       </ol>
-      <img class="index__preview" alt="" aria-hidden="true" width="800" height="500" hidden>
     </section>
 
     <!-- ============ CHAPTER 1: WEB APPS & TOOLS ============ -->
+    <!-- Every project uses the same block: pictures on the left, a short summary,
+         key numbers, tools and tabs (Highlights / Case study) on the right. -->
     <section class="chapter" aria-labelledby="ch-apps">
       <div class="wrap chapter__head">
         <span class="chapter__no label">Part one</span><span class="chapter__num" aria-hidden="true">01</span>
@@ -183,23 +197,19 @@
         <p class="chapter__note">Things people use: in a browser, on a desktop, inside LINE.</p>
       </div>
 
-      <article class="project wrap" id="siam-library" aria-labelledby="p2">
-        <header class="project__head">
-          <span class="label">01 — Full-stack web app · university project</span>
-          <h3 id="p2" class="project__title">Siam Library <em>Book Preview</em></h3>
-        </header>
-        <div class="game-gallery" data-gallery>
-          <figure class="frame">
+      <article class="project wrap" id="siam-library" style="--p:#c8323c" aria-labelledby="p2">
+        <div class="project__media" data-gallery>
+          <figure class="frame stage">
             <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame__url">siam-library.vercel.app</span></div>
             <a class="shot-link" href="/assets/library-home-1440.webp" data-caption="Home: search the catalogue, browse by shelf or category, in Thai or English.">
               <img src="/assets/library-home-800.webp"
                    srcset="/assets/library-home-800.webp 800w, /assets/library-home-1440.webp 1440w"
-                   sizes="(min-width: 1264px) 1200px, calc(100vw - 2 * var(--gutter))"
+                   sizes="(min-width: 1264px) 680px, (min-width: 960px) 56vw, calc(100vw - 2 * var(--gutter))"
                    width="1440" height="900" loading="lazy" decoding="async"
                    alt="Siam University Library home page: the headline 'Read before you borrow', a search box, and cards to browse by shelf and by category.">
             </a>
           </figure>
-          <ul class="gallery gallery--3" aria-label="More screenshots from Siam Library">
+          <ul class="gallery" aria-label="More screenshots from Siam Library">
             <li><a class="shot-link" href="/assets/library-book-1440.webp" data-caption="Book page: a page-turning preview, availability and the exact shelf and row.">
               <img src="/assets/library-book-800.webp" width="800" height="500" loading="lazy" decoding="async"
                    alt="A book page for 'Thinking in Algorithms': cover, author, an Available badge, the location Shelf A, Row 1, and a large page preview."></a></li>
@@ -211,48 +221,60 @@
                    alt="Book details table with author, category, language, year, publisher and ISBN, and a QR code to scan."></a></li>
           </ul>
         </div>
-        <div class="project__info">
-          <p class="project__lede">Students read a short preview of any library book, see if it is on the shelf and exactly where, then borrow it at the counter.</p>
-          <dl class="project__meta">
-            <div><dt class="label">Tests</dt><dd>66 end-to-end tests in Playwright, on desktop and mobile browsers</dd></div>
-            <div><dt class="label">Staff area</dt><dd>Add books, upload page photos from a phone, mark books borrowed or returned, print QR stickers</dd></div>
-            <div><dt class="label">Security</dt><dd>Two-step login (authenticator app), server-side role checks, rate-limited login, nonce-based Content Security Policy</dd></div>
-            <div><dt class="label">Role</dt><dd>Solo university project: design, front end, back end, database, tests</dd></div>
-            <div><dt class="label">Built with</dt><dd><ul class="tags" role="list"><li>Next.js 16</li><li>TypeScript</li><li>Tailwind</li><li>PostgreSQL</li><li>Prisma</li><li>Auth.js</li><li>Docker</li></ul></dd></div>
-          </dl>
-          <p class="project__links label">
-            <a href="https://siam-library.vercel.app/">Visit site<span class="sr-only">: Siam Library Book Preview</span> <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/SUDARSUN-24/siam-library">Code<span class="sr-only">: Siam Library on GitHub</span> <span aria-hidden="true">↗</span></a>
-          </p>
+        <div class="project__side">
+          <header class="project__head">
+            <span class="label">01 — Full-stack web app · university project</span>
+            <h3 id="p2" class="project__title">Siam Library <em>Book Preview</em></h3>
+          </header>
+          <div class="project__body">
+            <p class="project__lede">Students read a short preview of any library book, see if it is on the shelf and exactly where, then borrow it at the counter.</p>
+            <ul class="facts" role="list">
+              <li><b>66</b><span>end-to-end tests</span></li>
+              <li><b>2</b><span>languages, Thai and English</span></li>
+              <li><b>5–10</b><span>preview pages per book</span></li>
+            </ul>
+            <ul class="tags" role="list" aria-label="Built with"><li>Next.js 16</li><li>TypeScript</li><li>Tailwind</li><li>PostgreSQL</li><li>Prisma</li><li>Auth.js</li><li>Docker</li></ul>
+            <div class="tabs" data-tabs>
+              <section class="tab">
+                <h4 class="tab__title label">Highlights</h4>
+                <dl class="project__meta">
+                  <div><dt class="label">Tests</dt><dd>66 end-to-end tests in Playwright, on desktop and mobile browsers</dd></div>
+                  <div><dt class="label">Staff area</dt><dd>Add books, upload page photos from a phone, mark books borrowed or returned, print QR stickers</dd></div>
+                  <div><dt class="label">Security</dt><dd>Two-step login (authenticator app), server-side role checks, rate-limited login, nonce-based Content Security Policy</dd></div>
+                  <div><dt class="label">Role</dt><dd>Solo university project: design, front end, back end, database, tests</dd></div>
+                </dl>
+              </section>
+              <section class="tab">
+                <h4 class="tab__title label">Case study</h4>
+                <ol class="steps" role="list">
+                  <li><span class="label">Problem</span><p>Students can't judge a library book from its title, and can't tell if it is on the shelf until they walk there.</p></li>
+                  <li><span class="label">Decision</span><p>Add a "look inside" preview of 5–10 pages, live availability and the exact shelf and row, plus a QR code on every book and shelf that links the physical library to the website.</p></li>
+                  <li><span class="label">Trade-off</span><p>A preview of 5–10 pages keeps the upload work small for staff, but it is a teaser, not the whole book, and borrowing still happens at the counter.</p></li>
+                  <li><span class="label">Result</span><p>Live on Vercel with a Neon PostgreSQL database and private photo storage, in Thai and English, with a Docker setup ready for a university server.</p></li>
+                </ol>
+              </section>
+            </div>
+            <p class="project__links">
+              <a class="pill pill--solid" href="https://siam-library.vercel.app/">Visit site<span class="sr-only">: Siam Library Book Preview</span> <span aria-hidden="true">↗</span></a>
+              <a class="pill" href="https://github.com/SUDARSUN-24/siam-library">Code<span class="sr-only">: Siam Library on GitHub</span> <span aria-hidden="true">↗</span></a>
+            </p>
+          </div>
         </div>
-        <details class="case" open>
-          <summary><span class="label">Case study</span><span class="case__hint">Problem, decision, trade-off, result</span></summary>
-          <dl class="case__body">
-            <div><dt class="label">Problem</dt><dd>Students can't judge a library book from its title, and can't tell if it is on the shelf until they walk there.</dd></div>
-            <div><dt class="label">Decision</dt><dd>Add a "look inside" preview of 5–10 pages, live availability and the exact shelf and row, plus a QR code on every book and shelf that links the physical library to the website.</dd></div>
-            <div><dt class="label">Trade-off</dt><dd>A preview of 5–10 pages keeps the upload work small for staff, but it is a teaser, not the whole book, and borrowing still happens at the counter.</dd></div>
-            <div><dt class="label">Result</dt><dd>Live on Vercel with a Neon PostgreSQL database and private photo storage, in Thai and English, with a Docker setup ready for a university server.</dd></div>
-          </dl>
-        </details>
       </article>
 
-      <article class="project wrap" id="canteenflow" aria-labelledby="p-canteenflow">
-        <header class="project__head">
-          <span class="label">02 — Full-stack web app · Agile course project · solo</span>
-          <h3 id="p-canteenflow" class="project__title">CanteenFlow <em>Campus food pre-order</em></h3>
-        </header>
-        <div class="game-gallery" data-gallery>
-          <figure class="frame">
+      <article class="project wrap" id="canteenflow" style="--p:#1f9d63" aria-labelledby="p-canteenflow">
+        <div class="project__media" data-gallery>
+          <figure class="frame stage">
             <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame__url">canteenflow-three.vercel.app</span></div>
             <a class="shot-link" href="/assets/canteenflow-home2-1440.webp" data-caption="Home: find a campus stall, choose food and a pickup time, collect it and pay at the stall.">
               <img src="/assets/canteenflow-home2-800.webp"
                    srcset="/assets/canteenflow-home2-800.webp 800w, /assets/canteenflow-home2-1440.webp 1440w"
-                   sizes="(min-width: 1264px) 1200px, calc(100vw - 2 * var(--gutter))"
+                   sizes="(min-width: 1264px) 680px, (min-width: 960px) 56vw, calc(100vw - 2 * var(--gutter))"
                    width="1440" height="900" loading="lazy" decoding="async"
                    alt="CanteenFlow home page: a green banner reading 'Order ahead. Skip the canteen queue.' with drawings of three food stalls, a search box and a pickup-time filter.">
             </a>
           </figure>
-          <ul class="gallery gallery--3" aria-label="More screenshots from CanteenFlow">
+          <ul class="gallery" aria-label="More screenshots from CanteenFlow">
             <li><a class="shot-link" href="/assets/canteenflow-vendor2-1440.webp" data-caption="Vendor page: each stall sees only its own orders and can accept, or reject with a reason the student sees.">
               <img src="/assets/canteenflow-vendor2-800.webp" width="800" height="500" loading="lazy" decoding="async"
                    alt="The Siam Cafe vendor page with three new orders, each showing the pickup time, the student's name, a masked student ID, the items, and Accept and Reject buttons."></a></li>
@@ -264,200 +286,281 @@
                    alt="A 3D map of the Siam University campus with numbered buildings, trees and food pins, and a side panel for the Main Cafeteria listing its open counters."></a></li>
           </ul>
         </div>
-        <div class="project__info">
-          <p class="project__lede">Siam University students order from a campus stall, pick a 15-minute pickup slot and follow the order live. Stall staff accept, reject and complete orders on their own page.</p>
-          <dl class="project__meta">
-            <div><dt class="label">Tests</dt><dd>61 automated tests, including orders and cancels that arrive at the same moment</dd></div>
-            <div><dt class="label">Vendor side</dt><dd>Sign-in per stall, Accept or Reject with a reason, Ready, Collected, No-show and a Sold Out switch. Each stall sees only its own orders.</dd></div>
-            <div><dt class="label">Rules</dt><dd>Slot capacity, active orders per student, a No-show limit and a cancel window, kept in one config file and checked on the server</dd></div>
-            <div><dt class="label">Map</dt><dd>3D campus map drawn in SVG from OpenStreetMap building outlines, without a map library</dd></div>
-            <div><dt class="label">Role</dt><dd>Solo, for an Agile course: design, front end, back end, database, tests</dd></div>
-            <div><dt class="label">Built with</dt><dd><ul class="tags" role="list"><li>Node.js</li><li>Express</li><li>SQLite</li><li>Turso</li><li>JavaScript</li><li>SVG</li><li>Vercel</li></ul></dd></div>
-          </dl>
-          <p class="project__links label">
-            <a href="https://canteenflow-three.vercel.app/">Visit site<span class="sr-only">: CanteenFlow</span> <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/SUDARSUN-24/CanteenFLow">Code<span class="sr-only">: CanteenFlow on GitHub</span> <span aria-hidden="true">↗</span></a>
-          </p>
+        <div class="project__side">
+          <header class="project__head">
+            <span class="label">02 — Full-stack web app · Agile course project · solo</span>
+            <h3 id="p-canteenflow" class="project__title">CanteenFlow <em>Campus food pre-order</em></h3>
+          </header>
+          <div class="project__body">
+            <p class="project__lede">Siam University students order from a campus stall, pick a 15-minute pickup slot and follow the order live. Stall staff accept, reject and complete orders on their own page.</p>
+            <ul class="facts" role="list">
+              <li><b>61</b><span>automated tests</span></li>
+              <li><b>15</b><span>minute pickup slots</span></li>
+              <li><b>2</b><span>sprints of user stories</span></li>
+            </ul>
+            <ul class="tags" role="list" aria-label="Built with"><li>Node.js</li><li>Express</li><li>SQLite</li><li>Turso</li><li>JavaScript</li><li>SVG</li><li>Vercel</li></ul>
+            <div class="tabs" data-tabs>
+              <section class="tab">
+                <h4 class="tab__title label">Highlights</h4>
+                <dl class="project__meta">
+                  <div><dt class="label">Tests</dt><dd>61 automated tests, including orders and cancels that arrive at the same moment</dd></div>
+                  <div><dt class="label">Vendor side</dt><dd>Sign-in per stall, Accept or Reject with a reason, Ready, Collected, No-show and a Sold Out switch. Each stall sees only its own orders.</dd></div>
+                  <div><dt class="label">Rules</dt><dd>Slot capacity, active orders per student, a No-show limit and a cancel window, kept in one config file and checked on the server</dd></div>
+                  <div><dt class="label">Map</dt><dd>3D campus map drawn in SVG from OpenStreetMap building outlines, without a map library</dd></div>
+                  <div><dt class="label">Role</dt><dd>Solo, for an Agile course: design, front end, back end, database, tests</dd></div>
+                </dl>
+              </section>
+              <section class="tab">
+                <h4 class="tab__title label">Case study</h4>
+                <ol class="steps" role="list">
+                  <li><span class="label">Problem</span><p>At lunchtime students queue at every campus stall, and stalls can't plan what to cook. A pre-order app must also stop one student from taking many pickup places or leaving food uncollected.</p></li>
+                  <li><span class="label">Decision</span><p>Pickup slots with a fixed capacity, a limit on active orders per student, a No-show limit, and cancelling only until the stall accepts. The server checks each rule in the same database transaction as the change, so two requests at once can't overbook a slot.</p></li>
+                  <li><span class="label">Trade-off</span><p>Sign-in is a demo: any 10-digit student ID, and a public PIN for each stall. That keeps the course demo simple, but real university accounts are needed before real use. The rule numbers are proposals waiting for the customer's decision.</p></li>
+                  <li><span class="label">Result</span><p>Two sprints of user stories with acceptance criteria, live on Vercel with a Turso database, and 61 tests that run in about a second.</p></li>
+                </ol>
+              </section>
+            </div>
+            <p class="project__links">
+              <a class="pill pill--solid" href="https://canteenflow-three.vercel.app/">Visit site<span class="sr-only">: CanteenFlow</span> <span aria-hidden="true">↗</span></a>
+              <a class="pill" href="https://github.com/SUDARSUN-24/CanteenFLow">Code<span class="sr-only">: CanteenFlow on GitHub</span> <span aria-hidden="true">↗</span></a>
+            </p>
+          </div>
         </div>
-        <details class="case" open>
-          <summary><span class="label">Case study</span><span class="case__hint">Problem, decision, trade-off, result</span></summary>
-          <dl class="case__body">
-            <div><dt class="label">Problem</dt><dd>At lunchtime students queue at every campus stall, and stalls can't plan what to cook. A pre-order app must also stop one student from taking many pickup places or leaving food uncollected.</dd></div>
-            <div><dt class="label">Decision</dt><dd>Pickup slots with a fixed capacity, a limit on active orders per student, a No-show limit, and cancelling only until the stall accepts. The server checks each rule in the same database transaction as the change, so two requests at once can't overbook a slot.</dd></div>
-            <div><dt class="label">Trade-off</dt><dd>Sign-in is a demo: any 10-digit student ID, and a public PIN for each stall. That keeps the course demo simple, but real university accounts are needed before real use. The rule numbers are proposals waiting for the customer's decision.</dd></div>
-            <div><dt class="label">Result</dt><dd>Two sprints of user stories with acceptance criteria, live on Vercel with a Turso database, and 61 tests that run in about a second.</dd></div>
-          </dl>
-        </details>
       </article>
 
-      <article class="project wrap" id="resonance" aria-labelledby="p1">
-        <header class="project__head">
-          <span class="label">03 — Web app</span>
-          <h3 id="p1" class="project__title">Resonance</h3>
-        </header>
-        <figure class="frame">
-          <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame__url">resonancesun.netlify.app</span></div>
-          <img src="/assets/resonance-800.webp"
-               srcset="/assets/resonance-800.webp 800w, /assets/resonance-1600.webp 1600w"
-               sizes="(min-width: 1264px) 1200px, calc(100vw - 2 * var(--gutter))"
-               width="1600" height="1000" decoding="async"
-               alt="Resonance home page: a dark studio screen with a ring of voice characters and a box to type text for a voice to read.">
-        </figure>
-        <div class="project__info">
-          <p class="project__lede">A voice studio that runs in the browser. Type any text, choose a voice and hear it read aloud with live captions.</p>
-          <dl class="project__meta">
-            <div><dt class="label">Tests</dt><dd>
-              <a href="https://github.com/SUDARSUN-24/Resonance/actions/workflows/tests.yml">116 automated tests</a>, run on every push
-              <a class="badge" href="https://github.com/SUDARSUN-24/Resonance/actions/workflows/tests.yml"><img src="https://github.com/SUDARSUN-24/Resonance/actions/workflows/tests.yml/badge.svg?branch=main" alt="Current test status on GitHub Actions" width="107" height="20"></a>
-            </dd></div>
-            <div><dt class="label">Languages</dt><dd>45+: 45 built in, plus any others the visitor's device has voices for. 18 languages with their own alphabet (such as Thai, Hindi and Arabic) are detected as you type.</dd></div>
-            <div><dt class="label">Role</dt><dd>Solo: design, front end, back end</dd></div>
-            <div><dt class="label">Built with</dt><dd><ul class="tags" role="list"><li>JavaScript</li><li>Web Speech API</li><li>Web Audio API</li><li>Web Workers</li><li>Netlify Functions</li></ul></dd></div>
-          </dl>
-          <p class="project__links label">
-            <a href="https://resonancesun.netlify.app/">Visit site<span class="sr-only">: Resonance</span> <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/SUDARSUN-24/Resonance">Code<span class="sr-only">: Resonance on GitHub</span> <span aria-hidden="true">↗</span></a>
-          </p>
+      <article class="project wrap" id="resonance" style="--p:#8b5cf6" aria-labelledby="p1">
+        <div class="project__media">
+          <figure class="frame stage">
+            <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame__url">resonancesun.netlify.app</span></div>
+            <img src="/assets/resonance-800.webp"
+                 srcset="/assets/resonance-800.webp 800w, /assets/resonance-1600.webp 1600w"
+                 sizes="(min-width: 1264px) 680px, (min-width: 960px) 56vw, calc(100vw - 2 * var(--gutter))"
+                 width="1600" height="1000" loading="lazy" decoding="async"
+                 alt="Resonance home page: a dark studio screen with a ring of voice characters and a box to type text for a voice to read.">
+          </figure>
         </div>
-        <details class="case" open>
-          <summary><span class="label">Case study</span><span class="case__hint">Problem, decision, trade-off, result</span></summary>
-          <dl class="case__body">
-            <div><dt class="label">Problem</dt><dd>Text-to-speech that works in any browser, with no install, no account and no paid API.</dd></div>
-            <div><dt class="label">Decision</dt><dd>Use the browser's built-in speech voices, plus an optional open-source voice (Kokoro) that runs on the device in a Web Worker, instead of a paid cloud service.</dd></div>
-            <div><dt class="label">Trade-off</dt><dd>Built-in voices sound different on every device and operating system, so quality is not the same for everyone. The on-device Kokoro voice gives one consistent sound, at the cost of a larger first download.</dd></div>
-            <div><dt class="label">Result</dt><dd>Free to run, works offline after the first visit, and a deploy only goes out when all 116 tests pass.</dd></div>
-          </dl>
-        </details>
+        <div class="project__side">
+          <header class="project__head">
+            <span class="label">03 — Web app</span>
+            <h3 id="p1" class="project__title">Resonance</h3>
+          </header>
+          <div class="project__body">
+            <p class="project__lede">A voice studio that runs in the browser. Type any text, choose a voice and hear it read aloud with live captions.</p>
+            <ul class="facts" role="list">
+              <li><b>116</b><span>automated tests, on every push</span></li>
+              <li><b>45+</b><span>languages</span></li>
+              <li><b>0</b><span>paid APIs or accounts</span></li>
+            </ul>
+            <ul class="tags" role="list" aria-label="Built with"><li>JavaScript</li><li>Web Speech API</li><li>Web Audio API</li><li>Web Workers</li><li>Netlify Functions</li></ul>
+            <div class="tabs" data-tabs>
+              <section class="tab">
+                <h4 class="tab__title label">Highlights</h4>
+                <dl class="project__meta">
+                  <div><dt class="label">Tests</dt><dd>
+                    <a href="https://github.com/SUDARSUN-24/Resonance/actions/workflows/tests.yml">116 automated tests</a>, run on every push
+                    <a class="badge" href="https://github.com/SUDARSUN-24/Resonance/actions/workflows/tests.yml"><img src="https://github.com/SUDARSUN-24/Resonance/actions/workflows/tests.yml/badge.svg?branch=main" alt="Current test status on GitHub Actions" width="107" height="20"></a>
+                  </dd></div>
+                  <div><dt class="label">Languages</dt><dd>45+: 45 built in, plus any others the visitor's device has voices for. 18 languages with their own alphabet (such as Thai, Hindi and Arabic) are detected as you type.</dd></div>
+                  <div><dt class="label">Role</dt><dd>Solo: design, front end, back end</dd></div>
+                </dl>
+              </section>
+              <section class="tab">
+                <h4 class="tab__title label">Case study</h4>
+                <ol class="steps" role="list">
+                  <li><span class="label">Problem</span><p>Text-to-speech that works in any browser, with no install, no account and no paid API.</p></li>
+                  <li><span class="label">Decision</span><p>Use the browser's built-in speech voices, plus an optional open-source voice (Kokoro) that runs on the device in a Web Worker, instead of a paid cloud service.</p></li>
+                  <li><span class="label">Trade-off</span><p>Built-in voices sound different on every device and operating system, so quality is not the same for everyone. The on-device Kokoro voice gives one consistent sound, at the cost of a larger first download.</p></li>
+                  <li><span class="label">Result</span><p>Free to run, works offline after the first visit, and a deploy only goes out when all 116 tests pass.</p></li>
+                </ol>
+              </section>
+            </div>
+            <p class="project__links">
+              <a class="pill pill--solid" href="https://resonancesun.netlify.app/">Visit site<span class="sr-only">: Resonance</span> <span aria-hidden="true">↗</span></a>
+              <a class="pill" href="https://github.com/SUDARSUN-24/Resonance">Code<span class="sr-only">: Resonance on GitHub</span> <span aria-hidden="true">↗</span></a>
+            </p>
+          </div>
+        </div>
       </article>
 
-      <article class="project wrap" id="velonix" aria-labelledby="p3">
-        <header class="project__head">
-          <span class="label">04 — 3D web app</span>
-          <h3 id="p3" class="project__title">Velonix Customs</h3>
-        </header>
-        <figure class="frame">
-          <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame__url">velonixsun.vercel.app</span></div>
-          <img src="/assets/velonix-800.webp"
-               srcset="/assets/velonix-800.webp 800w, /assets/velonix-1600.webp 1600w"
-               sizes="(min-width: 1264px) 1200px, calc(100vw - 2 * var(--gutter))"
-               width="1600" height="1000" loading="lazy" decoding="async"
-               alt="Velonix configurator: a blue coupé rendered in 3D on a neon grid, beside a panel of model, paint and wheel options and a running price.">
-        </figure>
-        <div class="project__info">
-          <p class="project__lede">A 3D vehicle showroom. Rotate five vehicles, customise one in the configurator and rev its engine.</p>
-          <dl class="project__meta">
-            <div><dt class="label">Detail</dt><dd>Engine sound made in code, no audio files</dd></div>
-            <div><dt class="label">Role</dt><dd>Solo: design, 3D, front end</dd></div>
-            <div><dt class="label">Built with</dt><dd><ul class="tags" role="list"><li>JavaScript</li><li>Three.js</li><li>Web Audio API</li><li>Puppeteer</li></ul></dd></div>
-          </dl>
-          <p class="project__links label">
-            <a href="https://velonixsun.vercel.app/">Visit site<span class="sr-only">: Velonix Customs</span> <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/SUDARSUN-24/Velonix">Code<span class="sr-only">: Velonix Customs on GitHub</span> <span aria-hidden="true">↗</span></a>
-          </p>
+      <article class="project wrap" id="velonix" style="--p:#c026d3" aria-labelledby="p3">
+        <div class="project__media">
+          <figure class="frame stage">
+            <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame__url">velonixsun.vercel.app</span></div>
+            <img src="/assets/velonix-800.webp"
+                 srcset="/assets/velonix-800.webp 800w, /assets/velonix-1600.webp 1600w"
+                 sizes="(min-width: 1264px) 680px, (min-width: 960px) 56vw, calc(100vw - 2 * var(--gutter))"
+                 width="1600" height="1000" loading="lazy" decoding="async"
+                 alt="Velonix configurator: a blue coupé rendered in 3D on a neon grid, beside a panel of model, paint and wheel options and a running price.">
+          </figure>
         </div>
-        <details class="case" open>
-          <summary><span class="label">Case study</span><span class="case__hint">Problem, decision, trade-off, result</span></summary>
-          <dl class="case__body">
-            <div><dt class="label">Problem</dt><dd>Show five vehicles in 3D and let people hear the engine, without making the page slow.</dd></div>
-            <div><dt class="label">Decision</dt><dd>One shared Three.js scene for the home page and the configurator, and engine sound generated with the Web Audio API instead of recorded files.</dd></div>
-            <div><dt class="label">Trade-off</dt><dd>Engine sound made in code is tiny and loads instantly, but it is a synthesised approximation, not a recording of a real engine.</dd></div>
-            <div><dt class="label">Result</dt><dd>No audio files to download, and browser tests confirm the home page still works when 3D (WebGL) is unavailable.</dd></div>
-          </dl>
-        </details>
+        <div class="project__side">
+          <header class="project__head">
+            <span class="label">04 — 3D web app</span>
+            <h3 id="p3" class="project__title">Velonix Customs</h3>
+          </header>
+          <div class="project__body">
+            <p class="project__lede">A 3D vehicle showroom. Rotate five vehicles, customise one in the configurator and rev its engine.</p>
+            <ul class="facts" role="list">
+              <li><b>5</b><span>vehicles in 3D</span></li>
+              <li><b>1</b><span>shared Three.js scene</span></li>
+              <li><b>0</b><span>audio files: the engine is made in code</span></li>
+            </ul>
+            <ul class="tags" role="list" aria-label="Built with"><li>JavaScript</li><li>Three.js</li><li>Web Audio API</li><li>Puppeteer</li></ul>
+            <div class="tabs" data-tabs>
+              <section class="tab">
+                <h4 class="tab__title label">Highlights</h4>
+                <dl class="project__meta">
+                  <div><dt class="label">Detail</dt><dd>Engine sound made in code, no audio files</dd></div>
+                  <div><dt class="label">Role</dt><dd>Solo: design, 3D, front end</dd></div>
+                </dl>
+              </section>
+              <section class="tab">
+                <h4 class="tab__title label">Case study</h4>
+                <ol class="steps" role="list">
+                  <li><span class="label">Problem</span><p>Show five vehicles in 3D and let people hear the engine, without making the page slow.</p></li>
+                  <li><span class="label">Decision</span><p>One shared Three.js scene for the home page and the configurator, and engine sound generated with the Web Audio API instead of recorded files.</p></li>
+                  <li><span class="label">Trade-off</span><p>Engine sound made in code is tiny and loads instantly, but it is a synthesised approximation, not a recording of a real engine.</p></li>
+                  <li><span class="label">Result</span><p>No audio files to download, and browser tests confirm the home page still works when 3D (WebGL) is unavailable.</p></li>
+                </ol>
+              </section>
+            </div>
+            <p class="project__links">
+              <a class="pill pill--solid" href="https://velonixsun.vercel.app/">Visit site<span class="sr-only">: Velonix Customs</span> <span aria-hidden="true">↗</span></a>
+              <a class="pill" href="https://github.com/SUDARSUN-24/Velonix">Code<span class="sr-only">: Velonix Customs on GitHub</span> <span aria-hidden="true">↗</span></a>
+            </p>
+          </div>
+        </div>
       </article>
 
-      <article class="project wrap" id="vedant" aria-labelledby="p4">
-        <header class="project__head">
-          <span class="label">05 — Desktop AI assistant · Windows, with a phone remote</span>
-          <h3 id="p4" class="project__title">Vedant <em>Your laptop, from your phone</em></h3>
-        </header>
-        <div class="remote" data-gallery>
-          <ul class="remote__shots" role="list">
-            <li class="remote__shot remote__shot--laptop">
-              <figure class="frame frame--window">
-                <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame__url">Vedant · connect your phone</span></div>
-                <a class="shot-link" href="/assets/vedant-pair-880.webp" data-caption="1 · Pair: the laptop shows two QR codes, one for home Wi-Fi and one for anywhere. Each holds a secret key.">
-                  <img src="/assets/vedant-pair-880.webp" width="880" height="770" loading="lazy" decoding="async"
-                       alt="Vedant's pairing page on the laptop: two QR codes, 'At home' for the same Wi-Fi and 'Anywhere' for 4G or any Wi-Fi through Tailscale, each with three short steps.">
+      <article class="project project--wide-media wrap" id="vedant" style="--p:#0ea5c6" aria-labelledby="p4">
+        <div class="project__media">
+          <div class="remote" data-gallery>
+            <ul class="remote__shots" role="list">
+              <li class="remote__shot remote__shot--laptop">
+                <figure class="frame frame--window">
+                  <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame__url">Vedant · connect your phone</span></div>
+                  <a class="shot-link" href="/assets/vedant-pair-880.webp" data-caption="1 · Pair: the laptop shows two QR codes, one for home Wi-Fi and one for anywhere. Each holds a secret key.">
+                    <img src="/assets/vedant-pair-880.webp" width="880" height="770" loading="lazy" decoding="async"
+                         alt="Vedant's pairing page on the laptop: two QR codes, 'At home' for the same Wi-Fi and 'Anywhere' for 4G or any Wi-Fi through Tailscale, each with three short steps.">
+                  </a>
+                </figure>
+                <p class="remote__cap"><span class="label">1 · Pair</span> Scan a QR code on the laptop once. It holds a secret key.</p>
+              </li>
+              <li class="remote__shot">
+                <a class="shot-link phone" href="/assets/vedant-phone-chat-780.webp" data-caption="2 · Ask: type, or tap the mic and talk. Vedant does the task on the laptop and asks before anything final.">
+                  <img src="/assets/vedant-phone-chat-390.webp" srcset="/assets/vedant-phone-chat-390.webp 390w, /assets/vedant-phone-chat-780.webp 780w"
+                       sizes="(min-width: 960px) 160px, 45vw" width="390" height="844" loading="lazy" decoding="async"
+                       alt="The phone page: requests sent from the phone, Vedant's replies, and a yellow card asking 'Send I'll be 10 minutes late to Ploy on LINE?' with Yes and No buttons.">
                 </a>
-              </figure>
-              <p class="remote__cap"><span class="label">1 · Pair</span> Scan a QR code on the laptop once. It holds a secret key.</p>
-            </li>
-            <li class="remote__shot">
-              <a class="shot-link phone" href="/assets/vedant-phone-chat-780.webp" data-caption="2 · Ask: type, or tap the mic and talk. Vedant does the task on the laptop and asks before anything final.">
-                <img src="/assets/vedant-phone-chat-390.webp" srcset="/assets/vedant-phone-chat-390.webp 390w, /assets/vedant-phone-chat-780.webp 780w"
-                     sizes="(min-width: 760px) 260px, 45vw" width="390" height="844" loading="lazy" decoding="async"
-                     alt="The phone page: requests sent from the phone, Vedant's replies, and a yellow card asking 'Send I'll be 10 minutes late to Ploy on LINE?' with Yes and No buttons.">
-              </a>
-              <p class="remote__cap"><span class="label">2 · Ask</span> Type or talk. Before it sends anything, it asks yes or no.</p>
-            </li>
-            <li class="remote__shot">
-              <a class="shot-link phone" href="/assets/vedant-phone-control-780.webp" data-caption="3 · Control: the laptop screen, live on the phone. Tap to click, swipe to scroll, buttons for tabs, windows and keys.">
-                <img src="/assets/vedant-phone-control-390.webp" srcset="/assets/vedant-phone-control-390.webp 390w, /assets/vedant-phone-control-780.webp 780w"
-                     sizes="(min-width: 760px) 260px, 45vw" width="390" height="844" loading="lazy" decoding="async"
-                     alt="The phone's Control view: the laptop screen showing a task board, with buttons for tabs, windows and keys underneath.">
-              </a>
-              <p class="remote__cap"><span class="label">3 · Control</span> The laptop screen, live. Tap, swipe and type.</p>
-            </li>
-          </ul>
-          <ol class="remote__flow" role="list" aria-label="How the phone reaches the laptop from anywhere">
-            <li><span class="label">Phone</span><b>4G, campus or café Wi-Fi</b><span>Tailscale app on, the Vedant link on the home screen</span></li>
-            <li><span class="label">Tailscale</span><b>A private, encrypted network</b><span>Only my own signed-in devices. No port is open to the internet.</span></li>
-            <li><span class="label">Laptop</span><b>An https link to Vedant</b><span>Checks the key, does the task, asks before anything final</span></li>
-          </ol>
+                <p class="remote__cap"><span class="label">2 · Ask</span> Type or talk. Before it sends anything, it asks yes or no.</p>
+              </li>
+              <li class="remote__shot">
+                <a class="shot-link phone" href="/assets/vedant-phone-control-780.webp" data-caption="3 · Control: the laptop screen, live on the phone. Tap to click, swipe to scroll, buttons for tabs, windows and keys.">
+                  <img src="/assets/vedant-phone-control-390.webp" srcset="/assets/vedant-phone-control-390.webp 390w, /assets/vedant-phone-control-780.webp 780w"
+                       sizes="(min-width: 960px) 160px, 45vw" width="390" height="844" loading="lazy" decoding="async"
+                       alt="The phone's Control view: the laptop screen showing a task board, with buttons for tabs, windows and keys underneath.">
+                </a>
+                <p class="remote__cap"><span class="label">3 · Control</span> The laptop screen, live. Tap, swipe and type.</p>
+              </li>
+            </ul>
+            <ol class="remote__flow" role="list" aria-label="How the phone reaches the laptop from anywhere">
+              <li><span class="label">Phone</span><b>4G, campus or café Wi-Fi</b><span>Tailscale app on, the Vedant link on the home screen</span></li>
+              <li><span class="label">Tailscale</span><b>A private, encrypted network</b><span>Only my own signed-in devices. No port is open to the internet.</span></li>
+              <li><span class="label">Laptop</span><b>An https link to Vedant</b><span>Checks the key, does the task, asks before anything final</span></li>
+            </ol>
+          </div>
         </div>
-        <div class="project__info">
-          <p class="project__lede">A voice assistant for my Windows laptop that I can also use from my phone, anywhere. Ask it to do something and it does it: add a Trello card, ask Claude a question, message a friend.</p>
-          <dl class="project__meta">
-            <div><dt class="label">Tests</dt><dd>146 automated tests, including a real Chrome driven by a scripted model to check nothing is sent without a yes</dd></div>
-            <div><dt class="label">From anywhere</dt><dd>Phone to laptop through Tailscale over https. QR pairing with a secret key, a lockout after 5 wrong keys, and voice from the phone's mic turned into text on the laptop</dd></div>
-            <div><dt class="label">Does it for you</dt><dd>Works in its own Chrome window by reading each page's buttons and text: Trello, Claude or ChatGPT, WhatsApp, Messenger, Discord. LINE by reading the screen. Its browser also opens on the phone at phone size, so I can log in to a site from anywhere and type the password myself.</dd></div>
-            <div><dt class="label">Wake word</dt><dd>No ready-made model knows the name, so a small Whisper model listens for “Hey Vedant”, only while someone is talking. With US, UK, Indian and Thai English voices it heard the name 28 times out of 28, and 64 everyday sentences never woke it.</dd></div>
-            <div><dt class="label">Runs free</dt><dd>Wake word and speech-to-text on the laptop (Whisper), Gemini's free tier for thinking</dd></div>
-            <div><dt class="label">Role</dt><dd>Solo: design, code, tests</dd></div>
-            <div><dt class="label">Built with</dt><dd><ul class="tags" role="list"><li>Python</li><li>Gemini API</li><li>faster-whisper</li><li>Playwright</li><li>Tailscale</li><li>tkinter</li></ul></dd></div>
-          </dl>
-          <p class="project__links label">
-            <a href="https://github.com/SUDARSUN-24/vedant-assistant">Code<span class="sr-only">: Vedant on GitHub</span> <span aria-hidden="true">↗</span></a>
-          </p>
+        <div class="project__side">
+          <header class="project__head">
+            <span class="label">05 — Desktop AI assistant · Windows, with a phone remote</span>
+            <h3 id="p4" class="project__title">Vedant <em>Your laptop, from your phone</em></h3>
+          </header>
+          <div class="project__body">
+            <p class="project__lede">A voice assistant for my Windows laptop that I can also use from my phone, anywhere. Ask it to do something and it does it: add a Trello card, ask Claude a question, message a friend.</p>
+            <ul class="facts" role="list">
+              <li><b>146</b><span>automated tests</span></li>
+              <li><b>28/28</b><span>“Hey Vedant” heard in testing</span></li>
+              <li><b>8 s</b><span>to add a card to a board</span></li>
+            </ul>
+            <ul class="tags" role="list" aria-label="Built with"><li>Python</li><li>Gemini API</li><li>faster-whisper</li><li>Playwright</li><li>Tailscale</li><li>tkinter</li></ul>
+            <div class="tabs" data-tabs>
+              <section class="tab">
+                <h4 class="tab__title label">Highlights</h4>
+                <dl class="project__meta">
+                  <div><dt class="label">Tests</dt><dd>146 automated tests, including a real Chrome driven by a scripted model to check nothing is sent without a yes</dd></div>
+                  <div><dt class="label">From anywhere</dt><dd>Phone to laptop through Tailscale over https. QR pairing with a secret key, a lockout after 5 wrong keys, and voice from the phone's mic turned into text on the laptop</dd></div>
+                  <div><dt class="label">Does it for you</dt><dd>Works in its own Chrome window by reading each page's buttons and text: Trello, Claude or ChatGPT, WhatsApp, Messenger, Discord. LINE by reading the screen. Its browser also opens on the phone at phone size, so I can log in to a site from anywhere and type the password myself.</dd></div>
+                  <div><dt class="label">Wake word</dt><dd>No ready-made model knows the name, so a small Whisper model listens for “Hey Vedant”, only while someone is talking. With US, UK, Indian and Thai English voices it heard the name 28 times out of 28, and 64 everyday sentences never woke it.</dd></div>
+                  <div><dt class="label">Runs free</dt><dd>Wake word and speech-to-text on the laptop (Whisper), Gemini's free tier for thinking</dd></div>
+                  <div><dt class="label">Role</dt><dd>Solo: design, code, tests</dd></div>
+                </dl>
+              </section>
+              <section class="tab">
+                <h4 class="tab__title label">Case study</h4>
+                <ol class="steps" role="list">
+                  <li><span class="label">Problem</span><p>I wanted to use my laptop when I'm not at it: start a task from the bus, answer the assistant's questions, see the screen. Opening a port to the internet would let anyone try to take control.</p></li>
+                  <li><span class="label">Decision</span><p>Put the phone and laptop on Tailscale, a private network of only my own devices, and serve Vedant there over https. Let the assistant work in its own browser by reading page elements instead of guessing from pixels, and stop for a yes before anything final.</p></li>
+                  <li><span class="label">Trade-off</span><p>The phone needs the Tailscale app switched on, and the laptop must be awake (it stays on with the lid shut while charging). To save the free Gemini allowance, the model can send up to 4 steps in one request, which brings a task down to about 2 to 10 requests. A batch stops at the first step that fails, and a send still waits for a yes.</p></li>
+                  <li><span class="label">Result</span><p>With the real Gemini, it added a card to a practice board in 8 seconds using 3 requests, and looked up a fact on Wikipedia in 6. Requests that come through the https link can never open the pairing page.</p></li>
+                </ol>
+              </section>
+            </div>
+            <p class="project__links">
+              <a class="pill pill--solid" href="https://github.com/SUDARSUN-24/vedant-assistant">Code<span class="sr-only">: Vedant on GitHub</span> <span aria-hidden="true">↗</span></a>
+            </p>
+          </div>
         </div>
-        <details class="case" open>
-          <summary><span class="label">Case study</span><span class="case__hint">Problem, decision, trade-off, result</span></summary>
-          <dl class="case__body">
-            <div><dt class="label">Problem</dt><dd>I wanted to use my laptop when I'm not at it: start a task from the bus, answer the assistant's questions, see the screen. Opening a port to the internet would let anyone try to take control.</dd></div>
-            <div><dt class="label">Decision</dt><dd>Put the phone and laptop on Tailscale, a private network of only my own devices, and serve Vedant there over https. Let the assistant work in its own browser by reading page elements instead of guessing from pixels, and stop for a yes before anything final.</dd></div>
-            <div><dt class="label">Trade-off</dt><dd>The phone needs the Tailscale app switched on, and the laptop must be awake (it stays on with the lid shut while charging). To save the free Gemini allowance, the model can send up to 4 steps in one request, which brings a task down to about 2 to 10 requests. A batch stops at the first step that fails, and a send still waits for a yes.</dd></div>
-            <div><dt class="label">Result</dt><dd>With the real Gemini, it added a card to a practice board in 8 seconds using 3 requests, and looked up a fact on Wikipedia in 6. Requests that come through the https link can never open the pairing page.</dd></div>
-          </dl>
-        </details>
       </article>
 
-      <div class="wrap concepts__grid concepts__grid--solo">
-        <article class="card" id="khun-chuay" aria-labelledby="p5">
-          <figure class="frame frame--small">
-            <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <article class="project wrap" id="khun-chuay" style="--p:#06c755" aria-labelledby="p5">
+        <div class="project__media">
+          <figure class="frame stage stage--auto">
+            <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame__url">LINE · Khun Chuay</span></div>
             <img src="/assets/khun-chuay-menu-800.webp" width="800" height="540" loading="lazy" decoding="async"
                  alt="The bot's button menu: Split bill, Who hasn't paid, Get paid, Air quality, Rain and weather, Settings, each in Thai and English.">
           </figure>
-          <span class="label card__no">06 — LINE bot</span>
-          <h3 id="p5" class="card__title">Khun Chuay <span class="th" lang="th">คุณช่วย</span></h3>
-          <p class="card__lede">A LINE bot for everyday life in Thailand: split a bill with a real PromptPay QR code, get PM2.5 and rain alerts. The QR code is generated inside the bot, so no outside service sees a phone number. 21 automated tests.</p>
-          <form class="split" data-billsplit hidden aria-label="Try the bill split">
-            <p class="label split__title">Try it: split a bill</p>
-            <div class="split__row">
-              <label><span class="label">Bill (฿)</span><input type="number" inputmode="decimal" min="0" step="any" value="1850" data-bill></label>
-              <label><span class="label">People</span><input type="number" inputmode="numeric" min="1" max="50" step="1" value="4" data-people></label>
-              <label><span class="label">Add</span><select data-extra><option value="none">Nothing</option><option value="vat">VAT 7%</option><option value="both" selected>Service 10% + VAT 7%</option></select></label>
+        </div>
+        <div class="project__side">
+          <header class="project__head">
+            <span class="label">06 — LINE bot</span>
+            <h3 id="p5" class="project__title">Khun Chuay <span class="th" lang="th">คุณช่วย</span></h3>
+          </header>
+          <div class="project__body">
+            <p class="project__lede">A LINE bot for everyday life in Thailand: split a bill with a real PromptPay QR code, get PM2.5 and rain alerts.</p>
+            <ul class="facts" role="list">
+              <li><b>21</b><span>automated tests</span></li>
+              <li><b>QR</b><span>PromptPay code made inside the bot</span></li>
+              <li><b>2</b><span>alerts: PM2.5 and rain</span></li>
+            </ul>
+            <ul class="tags" role="list" aria-label="Built with"><li>JavaScript</li><li>Cloudflare Workers</li><li>LINE Messaging API</li></ul>
+            <div class="tabs" data-tabs>
+              <section class="tab" data-tab-js>
+                <h4 class="tab__title label">Try it</h4>
+                <form class="split" data-billsplit hidden aria-label="Try the bill split">
+                  <p class="label split__title">Split a bill</p>
+                  <div class="split__row">
+                    <label><span class="label">Bill (฿)</span><input type="number" inputmode="decimal" min="0" step="any" value="1850" data-bill></label>
+                    <label><span class="label">People</span><input type="number" inputmode="numeric" min="1" max="50" step="1" value="4" data-people></label>
+                    <label><span class="label">Add</span><select data-extra><option value="none">Nothing</option><option value="vat">VAT 7%</option><option value="both" selected>Service 10% + VAT 7%</option></select></label>
+                  </div>
+                  <p class="split__out" role="status" aria-live="polite" data-out></p>
+                  <p class="split__note">Same maths as the bot: service first, then VAT, rounded up to the satang. The real bot also draws the PromptPay QR.</p>
+                </form>
+              </section>
+              <section class="tab">
+                <h4 class="tab__title label">Highlights</h4>
+                <dl class="project__meta">
+                  <div><dt class="label">Privacy</dt><dd>The QR code is generated inside the bot, so no outside service sees a phone number.</dd></div>
+                  <div><dt class="label">Tests</dt><dd>21 automated tests</dd></div>
+                </dl>
+              </section>
             </div>
-            <p class="split__out" role="status" aria-live="polite" data-out></p>
-            <p class="split__note">Same maths as the bot: service first, then VAT, rounded up to the satang. The real bot also draws the PromptPay QR.</p>
-          </form>
-          <ul class="tags" role="list"><li>JavaScript</li><li>Cloudflare Workers</li><li>LINE Messaging API</li></ul>
-          <p class="project__links label">
-            <a href="https://github.com/SUDARSUN-24/khun-chuay">Code<span class="sr-only">: Khun Chuay on GitHub</span> <span aria-hidden="true">↗</span></a>
-          </p>
-        </article>
-      </div>
+            <p class="project__links">
+              <a class="pill pill--solid" href="https://github.com/SUDARSUN-24/khun-chuay">Code<span class="sr-only">: Khun Chuay on GitHub</span> <span aria-hidden="true">↗</span></a>
+            </p>
+          </div>
+        </div>
+      </article>
     </section>
 
     <!-- ============ CHAPTER 2: GAMES (dark band) ============ -->
@@ -468,13 +571,9 @@
         <p class="chapter__note">Three games, from first-person horror to a 25-character epic. All tuned to run on a laptop's built-in graphics.</p>
       </div>
 
-      <article class="project wrap" id="whispers" aria-labelledby="p6">
-        <header class="project__head">
-          <span class="label">07 — 3D horror · solo</span>
-          <h3 id="p6" class="project__title">Whispers of the River</h3>
-        </header>
-        <div class="game-gallery" data-gallery>
-          <figure class="project__shot project__shot--game project__shot--video" data-clip>
+      <article class="project wrap" id="whispers" style="--p:#4fb8a8" aria-labelledby="p6">
+        <div class="project__media" data-gallery>
+          <figure class="project__shot project__shot--game project__shot--video stage" data-clip>
             <video muted loop playsinline controls preload="none" width="1280" height="720"
                    poster="/assets/wotr-steps-1280.webp"
                    aria-label="A 20-second muted clip: walking the jungle path with an oil lamp, the village lane at night, then up to the steps of the temple on the far bank.">
@@ -482,7 +581,7 @@
             </video>
             <button type="button" class="clip-toggle" hidden>Play clip</button>
           </figure>
-          <ul class="gallery gallery--3" aria-label="More screenshots from Whispers of the River">
+          <ul class="gallery" aria-label="More screenshots from Whispers of the River">
             <li><a class="shot-link" href="/assets/wotr-temple-1280.webp" data-caption="In front of the temple on the far bank.">
               <img src="/assets/wotr-temple-800.webp" width="800" height="450" loading="lazy" decoding="async"
                    alt="A ruined stone temple with a stepped roof rises out of the jungle at night, seen from its forecourt with the oil lamp in hand."></a></li>
@@ -504,27 +603,39 @@
           </ul>
           <p class="gallery__note label">Captured in game on a laptop (Intel Iris Xe), Low graphics mode, in-game brightness 150–165%. The clip is muted.</p>
         </div>
-        <div class="project__info">
-          <p class="project__lede">A first-person 3D horror game. Cross a river at night to a ruined jungle temple and a village haunted by a Vetala, a spirit from Indian folklore.</p>
-          <dl class="project__meta">
-            <div><dt class="label">Detail</dt><dd>Three graphics modes, controller support, automated playthrough tests</dd></div>
-            <div><dt class="label">Role</dt><dd>Solo: design, programming, level design, story, audio and graphics</dd></div>
-            <div><dt class="label">Built with</dt><dd><ul class="tags" role="list"><li>Godot 4</li><li>GDScript</li><li>Blender</li><li>Meshy</li><li>Mixamo</li></ul></dd></div>
-          </dl>
-          <p class="project__links label">
-            <a href="mailto:sudarsun78@gmail.com?subject=Demo%20request%3A%20Whispers%20of%20the%20River">Request a demo<span class="sr-only">: Whispers of the River</span> <span aria-hidden="true">↗</span></a>
-            <span class="muted">Windows build</span>
-          </p>
+        <div class="project__side">
+          <header class="project__head">
+            <span class="label">07 — 3D horror · solo</span>
+            <h3 id="p6" class="project__title">Whispers of the River</h3>
+          </header>
+          <div class="project__body">
+            <p class="project__lede">A first-person 3D horror game. Cross a river at night to a ruined jungle temple and a village haunted by a Vetala, a spirit from Indian folklore.</p>
+            <ul class="facts" role="list">
+              <li><b>3</b><span>graphics modes</span></li>
+              <li><b>Pad</b><span>controller support</span></li>
+              <li><b>Solo</b><span>design to audio</span></li>
+            </ul>
+            <ul class="tags" role="list" aria-label="Built with"><li>Godot 4</li><li>GDScript</li><li>Blender</li><li>Meshy</li><li>Mixamo</li></ul>
+            <div class="tabs" data-tabs>
+              <section class="tab">
+                <h4 class="tab__title label">Highlights</h4>
+                <dl class="project__meta">
+                  <div><dt class="label">Detail</dt><dd>Three graphics modes, controller support, automated playthrough tests</dd></div>
+                  <div><dt class="label">Role</dt><dd>Solo: design, programming, level design, story, audio and graphics</dd></div>
+                </dl>
+              </section>
+            </div>
+            <p class="project__links">
+              <a class="pill pill--solid" href="mailto:sudarsun78@gmail.com?subject=Demo%20request%3A%20Whispers%20of%20the%20River">Request a demo<span class="sr-only">: Whispers of the River</span> <span aria-hidden="true">↗</span></a>
+              <span class="muted label">Windows build</span>
+            </p>
+          </div>
         </div>
       </article>
 
-      <article class="project wrap" id="mahabharat" aria-labelledby="p7">
-        <header class="project__head">
-          <span class="label">08 — 3D action RPG · solo</span>
-          <h3 id="p7" class="project__title">Mahabharat <em>The Epic of Dharma</em></h3>
-        </header>
-        <div class="game-gallery" data-gallery>
-          <figure class="project__shot project__shot--game project__shot--video" data-clip>
+      <article class="project wrap" id="mahabharat" style="--p:#f59e0b" aria-labelledby="p7">
+        <div class="project__media" data-gallery>
+          <figure class="project__shot project__shot--game project__shot--video stage" data-clip>
             <video muted loop playsinline controls preload="none" width="1280" height="720"
                    poster="/assets/mb-reel-poster-1280.webp"
                    aria-label="A 17-second muted clip: Arjuna on the Kurukshetra battlefield draws the Gandiva, then charges and releases the Agneyastra, Aindrastra and Pashupatastra as the Kaurava lines advance.">
@@ -532,7 +643,7 @@
             </video>
             <button type="button" class="clip-toggle" hidden>Play clip</button>
           </figure>
-          <ul class="gallery gallery--3" aria-label="More screenshots from Mahabharat">
+          <ul class="gallery" aria-label="More screenshots from Mahabharat">
             <li><a class="shot-link" href="/assets/mb-agneyastra-1600.webp" data-caption="Agneyastra: Arjuna's fire astra bursts over the charging Kaurava line.">
               <img src="/assets/mb-agneyastra-800.webp" width="800" height="450" loading="lazy" decoding="async"
                    alt="A dome of fire bursts over a line of Kaurava soldiers on a dusty battlefield, with Arjuna's health and Tejas bars and a row of nine astra slots along the bottom."></a></li>
@@ -545,38 +656,50 @@
           </ul>
           <p class="gallery__note label">Captured in game on a laptop (Intel Iris Xe, OpenGL 3.3). The clip is muted. Plays on Xbox, PlayStation and Switch-style controllers.</p>
         </div>
-        <div class="project__info">
-          <p class="project__lede">Play the Indian epic as any of 25 characters. Explore 13 locations, help local people and fight through the 18-day war.</p>
-          <dl class="project__meta">
-            <div><dt class="label">Scale</dt><dd>25 playable characters with their own costumes, weapons and seven animations · 13 locations · 18 war skirmishes · boss duels against Bhishma, Drona and Karna</dd></div>
-            <div><dt class="label">Combat</dt><dd>Charged archery with shoulder aim, divine astras that each build up and land in their own way, counters and dodges</dd></div>
-            <div><dt class="label">Controller</dt><dd>Every mode plays on an Xbox, PlayStation or Switch-style pad: prompts swap on their own between pad and keyboard, menus work with the D-pad, and each astra has its own rumble (strength in Settings). Two-player duels on one screen with keyboard and mouse, one pad each, or two pads</dd></div>
-            <div><dt class="label">Role</dt><dd>Solo: design, programming, story, character pipeline</dd></div>
-            <div><dt class="label">Built with</dt><dd><ul class="tags" role="list"><li>Godot 4</li><li>GDScript</li><li>Blender</li><li>MakeHuman (CC0)</li></ul></dd></div>
-          </dl>
-          <p class="project__links label">
-            <a href="mailto:sudarsun78@gmail.com?subject=Demo%20request%3A%20Mahabharat">Request a demo<span class="sr-only">: Mahabharat</span> <span aria-hidden="true">↗</span></a>
-            <span class="muted">Windows build</span>
-          </p>
+        <div class="project__side">
+          <header class="project__head">
+            <span class="label">08 — 3D action RPG · solo</span>
+            <h3 id="p7" class="project__title">Mahabharat <em>The Epic of Dharma</em></h3>
+          </header>
+          <div class="project__body">
+            <p class="project__lede">Play the Indian epic as any of 25 characters. Explore 13 locations, help local people and fight through the 18-day war.</p>
+            <ul class="facts" role="list">
+              <li><b>25</b><span>playable characters</span></li>
+              <li><b>13</b><span>locations</span></li>
+              <li><b>18</b><span>war skirmishes</span></li>
+            </ul>
+            <ul class="tags" role="list" aria-label="Built with"><li>Godot 4</li><li>GDScript</li><li>Blender</li><li>MakeHuman (CC0)</li></ul>
+            <div class="tabs" data-tabs>
+              <section class="tab">
+                <h4 class="tab__title label">Highlights</h4>
+                <dl class="project__meta">
+                  <div><dt class="label">Scale</dt><dd>25 playable characters with their own costumes, weapons and seven animations · 13 locations · 18 war skirmishes · boss duels against Bhishma, Drona and Karna</dd></div>
+                  <div><dt class="label">Combat</dt><dd>Charged archery with shoulder aim, divine astras that each build up and land in their own way, counters and dodges</dd></div>
+                  <div><dt class="label">Controller</dt><dd>Every mode plays on an Xbox, PlayStation or Switch-style pad: prompts swap on their own between pad and keyboard, menus work with the D-pad, and each astra has its own rumble (strength in Settings). Two-player duels on one screen with keyboard and mouse, one pad each, or two pads</dd></div>
+                  <div><dt class="label">Role</dt><dd>Solo: design, programming, story, character pipeline</dd></div>
+                </dl>
+              </section>
+            </div>
+            <p class="project__links">
+              <a class="pill pill--solid" href="mailto:sudarsun78@gmail.com?subject=Demo%20request%3A%20Mahabharat">Request a demo<span class="sr-only">: Mahabharat</span> <span aria-hidden="true">↗</span></a>
+              <span class="muted label">Windows build</span>
+            </p>
+          </div>
         </div>
       </article>
 
-      <article class="project wrap" id="isle-wood" aria-labelledby="p8">
-        <header class="project__head">
-          <span class="label">09 — 2D detective game · solo · in progress</span>
-          <h3 id="p8" class="project__title">Buried at Isle Wood</h3>
-        </header>
-        <div class="game-gallery" data-gallery>
-          <figure class="project__shot project__shot--game">
+      <article class="project wrap" id="isle-wood" style="--p:#e2795a" aria-labelledby="p8">
+        <div class="project__media" data-gallery>
+          <figure class="project__shot project__shot--game stage">
             <a class="shot-link" href="/assets/biw-news-1280.webp" data-caption="Chapter 1 opens on the late-night news about Isle Wood Academy.">
               <img src="/assets/biw-news-800.webp"
                    srcset="/assets/biw-news-800.webp 800w, /assets/biw-news-1280.webp 1280w"
-                   sizes="(min-width: 1264px) 1200px, calc(100vw - 2 * var(--gutter))"
+                   sizes="(min-width: 1264px) 680px, (min-width: 960px) 56vw, calc(100vw - 2 * var(--gutter))"
                    width="1280" height="720" loading="lazy" decoding="async"
                    alt="A flat, muted illustration of an old television showing a reporter outside Isle Wood Academy, with a dialogue box below.">
             </a>
           </figure>
-          <ul class="gallery gallery--3" aria-label="More screenshots from Buried at Isle Wood">
+          <ul class="gallery" aria-label="More screenshots from Buried at Isle Wood">
             <li><a class="shot-link" href="/assets/biw-notebook-1280.webp" data-caption="The notebook: combine two clues to find what doesn't add up.">
               <img src="/assets/biw-notebook-800.webp" width="800" height="450" loading="lazy" decoding="async"
                    alt="The notebook screen listing clues such as 'Isle Wood murders' and 'The fake murder', with a Combine button."></a></li>
@@ -588,18 +711,34 @@
                    alt="A dark storage room with a closed door. Judith's frightened portrait sits beside a line of inner monologue."></a></li>
           </ul>
         </div>
-        <div class="project__info">
-          <p class="project__lede">A 1920s point-and-click detective thriller with a little horror. Chapter 1, "The Call", is about 15–20 minutes long.</p>
-          <dl class="project__meta">
-            <div><dt class="label">Systems</dt><dd>Notebook with clue combining, dialogue choices, a "nerve" meter, a hint book, a nightmare mini-game, autosave and continue</dd></div>
-            <div><dt class="label">Detail</dt><dd>All text lives in data files so it can be translated; art swaps in by file name with no code changes</dd></div>
-            <div><dt class="label">Role</dt><dd>Solo: design, programming</dd></div>
-            <div><dt class="label">Built with</dt><dd><ul class="tags" role="list"><li>Godot 4.7</li><li>GDScript</li><li>JSON data</li></ul></dd></div>
-          </dl>
-          <p class="project__links label">
-            <a href="mailto:sudarsun78@gmail.com?subject=Demo%20request%3A%20Buried%20at%20Isle%20Wood">Request a demo<span class="sr-only">: Buried at Isle Wood</span> <span aria-hidden="true">↗</span></a>
-            <span class="muted">Chapter 1 playable · Windows build coming</span>
-          </p>
+        <div class="project__side">
+          <header class="project__head">
+            <span class="label">09 — 2D detective game · solo · in progress</span>
+            <h3 id="p8" class="project__title">Buried at Isle Wood</h3>
+          </header>
+          <div class="project__body">
+            <p class="project__lede">A 1920s point-and-click detective thriller with a little horror. Chapter 1, "The Call", is about 15–20 minutes long.</p>
+            <ul class="facts" role="list">
+              <li><b>1920s</b><span>detective thriller</span></li>
+              <li><b>15–20</b><span>minutes in Chapter 1</span></li>
+              <li><b>0</b><span>code changes to swap art or text</span></li>
+            </ul>
+            <ul class="tags" role="list" aria-label="Built with"><li>Godot 4.7</li><li>GDScript</li><li>JSON data</li></ul>
+            <div class="tabs" data-tabs>
+              <section class="tab">
+                <h4 class="tab__title label">Highlights</h4>
+                <dl class="project__meta">
+                  <div><dt class="label">Systems</dt><dd>Notebook with clue combining, dialogue choices, a "nerve" meter, a hint book, a nightmare mini-game, autosave and continue</dd></div>
+                  <div><dt class="label">Detail</dt><dd>All text lives in data files so it can be translated; art swaps in by file name with no code changes</dd></div>
+                  <div><dt class="label">Role</dt><dd>Solo: design, programming</dd></div>
+                </dl>
+              </section>
+            </div>
+            <p class="project__links">
+              <a class="pill pill--solid" href="mailto:sudarsun78@gmail.com?subject=Demo%20request%3A%20Buried%20at%20Isle%20Wood">Request a demo<span class="sr-only">: Buried at Isle Wood</span> <span aria-hidden="true">↗</span></a>
+              <span class="muted label">Chapter 1 playable · Windows build coming</span>
+            </p>
+          </div>
         </div>
       </article>
     </section>
@@ -612,7 +751,7 @@
         <p class="chapter__note">Practice briefs for made-up businesses: bilingual, fast, easy for an owner to update.</p>
       </div>
       <div class="wrap concepts__grid">
-        <article class="card" id="sample-hotel" aria-labelledby="p9">
+        <article class="card" id="sample-hotel" style="--p:#0f9488" aria-labelledby="p9">
           <figure class="frame frame--small">
             <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i></div>
             <img src="/assets/sample-hotel-800.webp"
@@ -624,13 +763,13 @@
           <span class="label card__no">10 — Concept site</span>
           <h3 id="p9" class="card__title">Sample Hotel</h3>
           <p class="card__lede">Thai/English booking site for a fictional Chiang Mai hotel, with a voice concierge.</p>
-          <p class="project__links label">
-            <a href="https://sample-hotel-demo.netlify.app/">Visit site<span class="sr-only">: Sample Hotel</span> <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/SUDARSUN-24/sample-hotel">Code<span class="sr-only">: Sample Hotel on GitHub</span> <span aria-hidden="true">↗</span></a>
+          <p class="project__links">
+            <a class="pill pill--solid" href="https://sample-hotel-demo.netlify.app/">Visit site<span class="sr-only">: Sample Hotel</span> <span aria-hidden="true">↗</span></a>
+            <a class="pill" href="https://github.com/SUDARSUN-24/sample-hotel">Code<span class="sr-only">: Sample Hotel on GitHub</span> <span aria-hidden="true">↗</span></a>
           </p>
         </article>
 
-        <article class="card" id="sample-cafe" aria-labelledby="p10">
+        <article class="card" id="sample-cafe" style="--p:#b7793f" aria-labelledby="p10">
           <figure class="frame frame--small">
             <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i></div>
             <img src="/assets/sample-cafe-800.webp"
@@ -642,13 +781,13 @@
           <span class="label card__no">11 — Concept site</span>
           <h3 id="p10" class="card__title">Sample Cafe</h3>
           <p class="card__lede">Thai/English site for a fictional Bangkok cafe, with table booking and a staff dashboard.</p>
-          <p class="project__links label">
-            <a href="https://sample-cafe-demo.netlify.app/">Visit site<span class="sr-only">: Sample Cafe</span> <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/SUDARSUN-24/sample-cafe">Code<span class="sr-only">: Sample Cafe on GitHub</span> <span aria-hidden="true">↗</span></a>
+          <p class="project__links">
+            <a class="pill pill--solid" href="https://sample-cafe-demo.netlify.app/">Visit site<span class="sr-only">: Sample Cafe</span> <span aria-hidden="true">↗</span></a>
+            <a class="pill" href="https://github.com/SUDARSUN-24/sample-cafe">Code<span class="sr-only">: Sample Cafe on GitHub</span> <span aria-hidden="true">↗</span></a>
           </p>
         </article>
 
-        <article class="card" id="atelier-thorne" aria-labelledby="p11">
+        <article class="card" id="atelier-thorne" style="--p:#3b5bdb" aria-labelledby="p11">
           <figure class="frame frame--small">
             <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i></div>
             <img src="/assets/atelier-thorne-800.webp"
@@ -660,9 +799,9 @@
           <span class="label card__no">12 — Concept site</span>
           <h3 id="p11" class="card__title">Atelier Thorne</h3>
           <p class="card__lede">Six-page site for a fictional Bangkok tailor, with a filterable gallery.</p>
-          <p class="project__links label">
-            <a href="https://sudarsun-24.github.io/Tailor_trial/">Visit site<span class="sr-only">: Atelier Thorne</span> <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/SUDARSUN-24/Tailor_trial">Code<span class="sr-only">: Atelier Thorne on GitHub</span> <span aria-hidden="true">↗</span></a>
+          <p class="project__links">
+            <a class="pill pill--solid" href="https://sudarsun-24.github.io/Tailor_trial/">Visit site<span class="sr-only">: Atelier Thorne</span> <span aria-hidden="true">↗</span></a>
+            <a class="pill" href="https://github.com/SUDARSUN-24/Tailor_trial">Code<span class="sr-only">: Atelier Thorne on GitHub</span> <span aria-hidden="true">↗</span></a>
           </p>
         </article>
       </div>
@@ -683,15 +822,15 @@
         </div>
         <div>
           <h3 class="about__sub label">Skills</h3>
-          <dl class="toolkit">
-            <div><dt class="label">Front end</dt><dd>HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind, accessibility, responsive design</dd></div>
-            <div><dt class="label">Browser APIs</dt><dd>Web Audio, Web Speech, Web Workers, Service Worker, Three.js (WebGL)</dd></div>
-            <div><dt class="label">Back end &amp; data</dt><dd>Node.js, Netlify Functions, Cloudflare Workers, PostgreSQL, Prisma, Auth.js, SQLite</dd></div>
-            <div><dt class="label">Desktop &amp; AI</dt><dd>Python, PySide6 (Qt), Ollama, Gemini API, PyInstaller</dd></div>
-            <div><dt class="label">Testing</dt><dd>Playwright, Puppeteer, pytest, Node test runner, Lighthouse, GitHub Actions</dd></div>
-            <div><dt class="label">Tools</dt><dd>Git, GitHub, Docker, Vercel, Netlify</dd></div>
-            <div><dt class="label">Games &amp; 3D</dt><dd>Godot 4, GDScript, Blender, Mixamo</dd></div>
-          </dl>
+          <div class="skills">
+            <div class="skills__group" style="--p:#e0533d"><h4 class="label">Front end</h4><ul class="tags" role="list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>Tailwind</li><li>Accessibility</li><li>Responsive design</li></ul></div>
+            <div class="skills__group" style="--p:#8b5cf6"><h4 class="label">Browser APIs</h4><ul class="tags" role="list"><li>Web Audio</li><li>Web Speech</li><li>Web Workers</li><li>Service Worker</li><li>Three.js (WebGL)</li></ul></div>
+            <div class="skills__group" style="--p:#1f9d63"><h4 class="label">Back end &amp; data</h4><ul class="tags" role="list"><li>Node.js</li><li>Netlify Functions</li><li>Cloudflare Workers</li><li>PostgreSQL</li><li>Prisma</li><li>Auth.js</li><li>SQLite</li></ul></div>
+            <div class="skills__group" style="--p:#0ea5c6"><h4 class="label">Desktop &amp; AI</h4><ul class="tags" role="list"><li>Python</li><li>PySide6 (Qt)</li><li>Ollama</li><li>Gemini API</li><li>PyInstaller</li></ul></div>
+            <div class="skills__group" style="--p:#c026d3"><h4 class="label">Testing</h4><ul class="tags" role="list"><li>Playwright</li><li>Puppeteer</li><li>pytest</li><li>Node test runner</li><li>Lighthouse</li><li>GitHub Actions</li></ul></div>
+            <div class="skills__group" style="--p:#3b5bdb"><h4 class="label">Tools</h4><ul class="tags" role="list"><li>Git</li><li>GitHub</li><li>Docker</li><li>Vercel</li><li>Netlify</li></ul></div>
+            <div class="skills__group" style="--p:#f59e0b"><h4 class="label">Games &amp; 3D</h4><ul class="tags" role="list"><li>Godot 4</li><li>GDScript</li><li>Blender</li><li>Mixamo</li></ul></div>
+          </div>
         </div>
       </div>
     </section>
