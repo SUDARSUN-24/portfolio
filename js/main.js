@@ -462,26 +462,6 @@ var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matche
   btn.addEventListener("click", window.toggleTheme);
 })();
 
-// 3D tilt and a light that follows the pointer on the big screenshots.
-(function () {
-  if (reduceMotion || !finePointer) return;
-  document.querySelectorAll(".project .frame:not(.frame--small), .project__shot--game").forEach(function (el) {
-    el.classList.add("tilt");
-    el.addEventListener("pointermove", function (e) {
-      var r = el.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      el.style.setProperty("--ry", ((x - 0.5) * 5).toFixed(2) + "deg");
-      el.style.setProperty("--rx", ((0.5 - y) * 3.5).toFixed(2) + "deg");
-      el.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
-      el.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
-    });
-    el.addEventListener("pointerleave", function () {
-      el.style.setProperty("--rx", "0deg");
-      el.style.setProperty("--ry", "0deg");
-    });
-  });
-})();
-
 // Buttons lean toward the pointer.
 (function () {
   if (reduceMotion || !finePointer) return;
@@ -532,13 +512,22 @@ var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matche
   if (typeof HTMLDialogElement !== "function") return;
   var items = [];
   function add(group, title, hint, run) { items.push({ group: group, title: title, hint: hint, run: run }); }
+  var onHome = !!document.getElementById("work");
+  function go(href) {
+    if (href.charAt(0) !== "#") location.href = href;
+    else if (onHome) location.hash = href;
+    else location.href = "/" + href;
+  }
 
-  document.querySelectorAll(".tile").forEach(function (a) {
+  document.querySelectorAll(onHome ? ".tile" : "a.tile-none").forEach(function (a) {
     add("Projects", a.querySelector(".tile__name").textContent, a.querySelector(".tile__type").textContent,
-      function () { location.hash = a.getAttribute("href"); });
+      function () { go(a.getAttribute("href")); });
+  });
+  if (!onHome) document.querySelectorAll("a[data-project]").forEach(function (a) {
+    add("Projects", a.getAttribute("data-project"), a.getAttribute("data-type") || "Project", function () { go(a.getAttribute("href")); });
   });
   [["Work", "#work"], ["Games", "#games"], ["About", "#about"], ["How I use AI", "#ai"], ["Contact", "#contact"]].forEach(function (s) {
-    add("Go to", s[0], "Section", function () { location.hash = s[1]; });
+    add("Go to", s[0], "Section", function () { go(s[1]); });
   });
   add("Do", "Switch light / dark", "Theme", function () { if (window.toggleTheme) window.toggleTheme(); });
   var copyBtn = document.querySelector(".copy-btn");
@@ -816,42 +805,6 @@ var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matche
   if (mq && mq.addEventListener) mq.addEventListener("change", readColor);
 })();
 
-// Cursor ring that inverts whatever it is over and grows on anything clickable.
-(function () {
-  if (reduceMotion || !finePointer) return;
-  var ring = document.createElement("div");
-  ring.className = "cursor";
-  ring.setAttribute("aria-hidden", "true");
-  ring.innerHTML = "<span></span>";
-  document.body.appendChild(ring);
-  var label = ring.firstChild;
-  var x = -100, y = -100, cx = -100, cy = -100, raf = 0;
-  function tick() {
-    cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
-    ring.style.translate = cx.toFixed(1) + "px " + cy.toFixed(1) + "px";
-    raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.3 ? requestAnimationFrame(tick) : 0;
-  }
-  document.addEventListener("pointermove", function (e) {
-    if (e.pointerType !== "mouse") return;
-    x = e.clientX; y = e.clientY;
-    ring.classList.add("is-on");
-    if (!raf) raf = requestAnimationFrame(tick);
-  }, { passive: true });
-  document.documentElement.addEventListener("pointerleave", function () { ring.classList.remove("is-on"); });
-  document.addEventListener("pointerover", function (e) {
-    var t = e.target.closest && e.target.closest(".shot-link, .collage__card, .tile, .thumb, a, button, summary, select, input, label");
-    ring.classList.toggle("is-big", !!t);
-    var text = "";
-    if (t && t.matches(".shot-link")) text = "View";
-    else if (t && t.matches(".collage__card, .tile")) text = "Open";
-    else if (t && t.matches(".thumb")) text = "Show";
-    label.textContent = text;
-    ring.classList.toggle("has-label", !!text);
-  });
-  document.addEventListener("pointerdown", function () { ring.classList.add("is-down"); });
-  document.addEventListener("pointerup", function () { ring.classList.remove("is-down"); });
-})();
-
 // The ticker speeds up with your scroll and runs backwards when you scroll up.
 (function () {
   if (reduceMotion || !document.getAnimations) return;
@@ -974,15 +927,7 @@ var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matche
     tio.observe(el);
   });
 
-  // 2. Ledes: words light up one by one as you scroll through them.
-  var ledes = [];
-  document.querySelectorAll(".about__lede, .ai__lede, .chapter__note").forEach(function (el) {
-    var n = split(el, "words");
-    el.classList.add("scrub");
-    ledes.push({ el: el, words: el.querySelectorAll(".sw"), n: n, lit: -1 });
-  });
-
-  // 3. Staggered entrances inside each project (meta rows, tags, thumbnails) and the index.
+  // 2. Staggered entrances inside each project (meta rows, tags, thumbnails) and the index.
   function stagger(list) { Array.prototype.forEach.call(list, function (el, i) { el.style.setProperty("--si", i); }); }
   document.querySelectorAll(".project, .card").forEach(function (p) {
     stagger(p.querySelectorAll(".project__meta > div"));
@@ -999,74 +944,6 @@ var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matche
     iio.observe(idx);
   }
 
-  // 4. Screenshots drift inside their frames (parallax).
-  var shots = []; // the big pictures swap on click, so they no longer drift
-  shots.forEach(function (img) { img.classList.add("para"); });
-
-  // 5. Headings lean with scroll speed.
-  var skew = 0, lastY = window.scrollY, lastT = performance.now(), shownSkew = "";
-  // The lean is set on the headings themselves: a custom property on <html>
-  // would make the browser restyle the whole page every frame.
-  // Only headings on screen lean (each heading is split into letters, so
-  // restyling all of them every frame was expensive).
-  var leaners = document.querySelectorAll(".project__title, .chapter__title, .card__title");
-  var onScreen = [];
-  if ("IntersectionObserver" in window) {
-    var lio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        var i = onScreen.indexOf(e.target);
-        if (e.isIntersecting && i < 0) { onScreen.push(e.target); e.target.style.setProperty("--skew", shownSkew || "0deg"); }
-        else if (!e.isIntersecting && i >= 0) { onScreen.splice(i, 1); e.target.style.setProperty("--skew", "0deg"); }
-      });
-    }, { rootMargin: "100px 0px" });
-    Array.prototype.forEach.call(leaners, function (el) { lio.observe(el); });
-  } else onScreen = Array.prototype.slice.call(leaners);
-  function setSkew(v) {
-    if (v === shownSkew) return;
-    shownSkew = v;
-    for (var i = 0; i < onScreen.length; i++) onScreen[i].style.setProperty("--skew", v);
-  }
-
-  var queued = false, ledeRects = [], shotRects = [];
-  function frame() {
-    queued = false;
-    vh = window.innerHeight;
-    // Read every position first, then write: mixing them forces extra layouts.
-    for (var a = 0; a < ledes.length; a++) ledeRects[a] = ledes[a].el.getBoundingClientRect();
-    for (var b = 0; b < shots.length; b++) shotRects[b] = shots[b].parentNode.getBoundingClientRect();
-    // ledes
-    ledes.forEach(function (l, k) {
-      var r = ledeRects[k];
-      if (r.bottom < -50 || r.top > vh + 50) return;
-      var p = Math.max(0, Math.min(1, (vh * 0.92 - r.top) / (vh * 0.5)));
-      var lit = Math.round(p * l.n);
-      if (lit === l.lit) return;
-      l.lit = lit;
-      for (var i = 0; i < l.words.length; i++) l.words[i].classList.toggle("on", i < lit);
-    });
-    // parallax
-    shots.forEach(function (img, k) {
-      var box = shotRects[k];
-      if (box.bottom < -100 || box.top > vh + 100) return;
-      var off = ((box.top + box.height / 2) - vh / 2) / vh;      // -1 .. 1 roughly
-      var py = (off * -7).toFixed(2) + "%";
-      if (img.__py !== py) { img.__py = py; img.style.setProperty("--py", py); }
-    });
-    // skew decays back to zero
-    skew *= 0.85;
-    if (Math.abs(skew) > 0.05) { setSkew(skew.toFixed(2) + "deg"); queued = true; requestAnimationFrame(frame); }
-    else { skew = 0; setSkew("0deg"); }
-  }
-  window.addEventListener("scroll", function () {
-    var now = performance.now(), y = window.scrollY;
-    var v = (y - lastY) / Math.max(8, now - lastT);
-    lastY = y; lastT = now;
-    var target = Math.max(-5, Math.min(5, v * -2.2));
-    if (Math.abs(target) > Math.abs(skew)) skew = target;
-    window.__scrollVel = v;
-    if (!queued) { queued = true; requestAnimationFrame(frame); }
-  }, { passive: true });
-  frame();
 })();
 
 // Game clips: muted loops that play only while on screen, never with reduced motion, and can be paused.

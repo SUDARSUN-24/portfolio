@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vedant · Sudasun</title>
+  <meta name="description" content="A voice assistant for my Windows laptop that I can also use from my phone, anywhere. Ask it to do something and it does it: add a Trello card, ask Claude a question, message a friend.">
+  <link rel="canonical" href="https://sudasun.vercel.app/work/vedant">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Sudasun">
+  <meta property="og:title" content="Vedant · Sudasun">
+  <meta property="og:description" content="A voice assistant for my Windows laptop that I can also use from my phone, anywhere. Ask it to do something and it does it: add a Trello card, ask Claude a question, message a friend.">
+  <meta property="og:url" content="https://sudasun.vercel.app/work/vedant">
+  <meta property="og:image" content="https://sudasun.vercel.app/assets/og-image-v5.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sudasun, front-end developer in Bangkok: 12 projects, 3 games, 360+ tests, with screenshots of Resonance, Siam Library, Velonix, Mahabharat and Buried at Isle Wood">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vedant · Sudasun">
+  <meta name="twitter:description" content="A voice assistant for my Windows laptop that I can also use from my phone, anywhere. Ask it to do something and it does it: add a Trello card, ask Claude a question, message a friend.">
+  <meta name="twitter:image" content="https://sudasun.vercel.app/assets/og-image-v5.png">
+
+  <link rel="preload" href="/fonts/instrument-serif-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-serif-italic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-mono-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead__inner">
+      <a class="masthead__name" href="/">Sudasun</a>
+      <p class="masthead__place label" aria-hidden="true">Bangkok<span class="masthead__clock" data-clock></span></p>
+      <nav aria-label="Main">
+        <ul class="masthead__nav label" role="list">
+          <li><a href="/#work">Work</a></li>
+          <li class="hide-sm"><a href="/#games">Games</a></li>
+          <li><a href="/#about">About</a></li>
+          <li class="hide-sm"><button type="button" class="kbd-btn" data-palette hidden aria-describedby="jump-desc" aria-keyshortcuts="Control+K Meta+K">Jump <kbd>Ctrl K</kbd></button><span id="jump-desc" hidden>Opens a menu to jump to any project or section.</span></li>
+          <li><button type="button" class="theme-btn" data-theme-toggle hidden aria-label="Switch between light and dark"><span aria-hidden="true"></span></button></li>
+          <li><a class="masthead__cta" href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <span class="masthead__progress" aria-hidden="true"></span>
+  </header>
+
+  <main id="main">
+    <article class="case wrap" style="--p:#0ea5c6" aria-labelledby="case-title">
+      <p class="case__back label"><a href="/#vedant"><span aria-hidden="true">←</span> All work</a></p>
+      <header class="case__head">
+        <span class="label case__label">05 — Desktop AI assistant · Windows, with a phone remote</span>
+        <h1 id="case-title" class="case__title">Vedant <em>Your laptop, from your phone</em></h1>
+        <p class="case__lede">A voice assistant for my Windows laptop that I can also use from my phone, anywhere. Ask it to do something and it does it: add a Trello card, ask Claude a question, message a friend.</p>
+      </header>
+        <div class="case__media">
+          <div class="remote" data-gallery>
+            <ul class="remote__shots" role="list">
+              <li class="remote__shot remote__shot--laptop">
+                <figure class="frame frame--window">
+                  <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame__url">Vedant · connect your phone</span></div>
+                  <a class="shot-link" href="/assets/vedant-pair-880.webp" data-caption="1 · Pair: the laptop shows two QR codes, one for home Wi-Fi and one for anywhere. Each holds a secret key.">
+                    <img src="/assets/vedant-pair-880.webp" width="880" height="770" loading="lazy" decoding="async"
+                         alt="Vedant's pairing page on the laptop: two QR codes, 'At home' for the same Wi-Fi and 'Anywhere' for 4G or any Wi-Fi through Tailscale, each with three short steps.">
+                  </a>
+                </figure>
+                <p class="remote__cap"><span class="label">1 · Pair</span> Scan a QR code on the laptop once. It holds a secret key.</p>
+              </li>
+              <li class="remote__shot">
+                <a class="shot-link phone" href="/assets/vedant-phone-chat-780.webp" data-caption="2 · Ask: type, or tap the mic and talk. Vedant does the task on the laptop and asks before anything final.">
+                  <img src="/assets/vedant-phone-chat-390.webp" srcset="/assets/vedant-phone-chat-390.webp 390w, /assets/vedant-phone-chat-780.webp 780w"
+                       sizes="(min-width: 960px) 160px, 45vw" width="390" height="844" loading="lazy" decoding="async"
+                       alt="The phone page: requests sent from the phone, Vedant's replies, and a yellow card asking 'Send I'll be 10 minutes late to Ploy on LINE?' with Yes and No buttons.">
+                </a>
+                <p class="remote__cap"><span class="label">2 · Ask</span> Type or talk. Before it sends anything, it asks yes or no.</p>
+              </li>
+              <li class="remote__shot">
+                <a class="shot-link phone" href="/assets/vedant-phone-control-780.webp" data-caption="3 · Control: the laptop screen, live on the phone. Tap to click, swipe to scroll, buttons for tabs, windows and keys.">
+                  <img src="/assets/vedant-phone-control-390.webp" srcset="/assets/vedant-phone-control-390.webp 390w, /assets/vedant-phone-control-780.webp 780w"
+                       sizes="(min-width: 960px) 160px, 45vw" width="390" height="844" loading="lazy" decoding="async"
+                       alt="The phone's Control view: the laptop screen showing a task board, with buttons for tabs, windows and keys underneath.">
+                </a>
+                <p class="remote__cap"><span class="label">3 · Control</span> The laptop screen, live. Tap, swipe and type.</p>
+              </li>
+            </ul>
+            <ol class="remote__flow" role="list" aria-label="How the phone reaches the laptop from anywhere">
+              <li><span class="label">Phone</span><b>4G, campus or café Wi-Fi</b><span>Tailscale app on, the Vedant link on the home screen</span></li>
+              <li><span class="label">Tailscale</span><b>A private, encrypted network</b><span>Only my own signed-in devices. No port is open to the internet.</span></li>
+              <li><span class="label">Laptop</span><b>An https link to Vedant</b><span>Checks the key, does the task, asks before anything final</span></li>
+            </ol>
+          </div>
+        </div>
+
+      <div class="case__grid">
+        <aside class="case__aside" aria-label="Summary">
+          <ul class="facts" role="list">
+              <li><b>146</b><span>automated tests</span></li>
+              <li><b>28/28</b><span>“Hey Vedant” heard in testing</span></li>
+              <li><b>8 s</b><span>to add a card to a board</span></li>
+            </ul>
+          <ul class="tags" role="list" aria-label="Built with"><li>Python</li><li>Gemini API</li><li>faster-whisper</li><li>Playwright</li><li>Tailscale</li><li>tkinter</li></ul>
+          <p class="project__links">
+              <a class="pill pill--solid" href="https://github.com/SUDARSUN-24/vedant-assistant">Code<span class="sr-only">: Vedant on GitHub</span> <span aria-hidden="true">↗</span></a>
+            </p>
+        </aside>
+        <div class="case__main">
+          <section class="case__sec" aria-labelledby="s-0">
+            <h2 id="s-0" class="case__h label">Case study</h2>
+            <ol class="steps" role="list">
+                  <li><span class="label">Problem</span><p>I wanted to use my laptop when I'm not at it: start a task from the bus, answer the assistant's questions, see the screen. Opening a port to the internet would let anyone try to take control.</p></li>
+                  <li><span class="label">Decision</span><p>Put the phone and laptop on Tailscale, a private network of only my own devices, and serve Vedant there over https. Let the assistant work in its own browser by reading page elements instead of guessing from pixels, and stop for a yes before anything final.</p></li>
+                  <li><span class="label">Trade-off</span><p>The phone needs the Tailscale app switched on, and the laptop must be awake (it stays on with the lid shut while charging). To save the free Gemini allowance, the model can send up to 4 steps in one request, which brings a task down to about 2 to 10 requests. A batch stops at the first step that fails, and a send still waits for a yes.</p></li>
+                  <li><span class="label">Result</span><p>With the real Gemini, it added a card to a practice board in 8 seconds using 3 requests, and looked up a fact on Wikipedia in 6. Requests that come through the https link can never open the pairing page.</p></li>
+                </ol>
+          </section>
+          <section class="case__sec" aria-labelledby="s-1">
+            <h2 id="s-1" class="case__h label">Highlights</h2>
+            <dl class="project__meta">
+                  <div><dt class="label">Tests</dt><dd>146 automated tests, including a real Chrome driven by a scripted model to check nothing is sent without a yes</dd></div>
+                  <div><dt class="label">From anywhere</dt><dd>Phone to laptop through Tailscale over https. QR pairing with a secret key, a lockout after 5 wrong keys, and voice from the phone's mic turned into text on the laptop</dd></div>
+                  <div><dt class="label">Does it for you</dt><dd>Works in its own Chrome window by reading each page's buttons and text: Trello, Claude or ChatGPT, WhatsApp, Messenger, Discord. LINE by reading the screen. Its browser also opens on the phone at phone size, so I can log in to a site from anywhere and type the password myself.</dd></div>
+                  <div><dt class="label">Wake word</dt><dd>No ready-made model knows the name, so a small Whisper model listens for “Hey Vedant”, only while someone is talking. With US, UK, Indian and Thai English voices it heard the name 28 times out of 28, and 64 everyday sentences never woke it.</dd></div>
+                  <div><dt class="label">Runs free</dt><dd>Wake word and speech-to-text on the laptop (Whisper), Gemini's free tier for thinking</dd></div>
+                  <div><dt class="label">Role</dt><dd>Solo: design, code, tests</dd></div>
+                </dl>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <nav class="case__more wrap" aria-labelledby="more-title">
+      <h2 id="more-title" class="label">Keep looking</h2>
+      <ol class="tiles case__next" role="list">
+        <li style="--p:#c026d3"><a class="tile" href="/work/velonix">
+          <span class="tile__img"><img src="/assets/velonix-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="tile__meta label"><span class="tile__no">Previous</span><span class="tile__type">3D web app</span></span>
+          <span class="tile__name">Velonix Customs</span></a></li>
+        <li style="--p:#06c755"><a class="tile" href="/work/khun-chuay">
+          <span class="tile__img"><img src="/assets/khun-chuay-menu-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></span>
+          <span class="tile__meta label"><span class="tile__no">Next</span><span class="tile__type">LINE bot</span></span>
+          <span class="tile__name">Khun Chuay</span></a></li>
+      </ol>
+      <ul class="case__all" role="list" aria-label="All projects">
+        <li style="--p:#c8323c"><a href="/work/siam-library" data-project="Siam Library" data-type="Full-stack · university">Siam Library</a></li>
+        <li style="--p:#1f9d63"><a href="/work/canteenflow" data-project="CanteenFlow" data-type="Full-stack · solo">CanteenFlow</a></li>
+        <li style="--p:#8b5cf6"><a href="/work/resonance" data-project="Resonance" data-type="Voice studio · web app">Resonance</a></li>
+        <li style="--p:#c026d3"><a href="/work/velonix" data-project="Velonix Customs" data-type="3D web app">Velonix Customs</a></li>
+        <li style="--p:#0ea5c6"><a href="/work/vedant" data-project="Vedant" data-type="AI assistant · phone remote">Vedant</a></li>
+        <li style="--p:#06c755"><a href="/work/khun-chuay" data-project="Khun Chuay" data-type="LINE bot">Khun Chuay</a></li>
+        <li style="--p:#4fb8a8"><a href="/work/whispers" data-project="Whispers of the River" data-type="3D horror · solo">Whispers of the River</a></li>
+        <li style="--p:#f59e0b"><a href="/work/mahabharat" data-project="Mahabharat" data-type="3D action RPG">Mahabharat</a></li>
+        <li style="--p:#e2795a"><a href="/work/isle-wood" data-project="Buried at Isle Wood" data-type="2D detective game">Buried at Isle Wood</a></li>
+        <li style="--p:#0f9488"><a href="/#sample-hotel" data-project="Sample Hotel" data-type="Concept site">Sample Hotel</a></li>
+        <li style="--p:#b7793f"><a href="/#sample-cafe" data-project="Sample Cafe" data-type="Concept site">Sample Cafe</a></li>
+        <li style="--p:#3b5bdb"><a href="/#atelier-thorne" data-project="Atelier Thorne" data-type="Concept site">Atelier Thorne</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap colophon__row label">
+      <p>© 2026 Sudasun</p>
+      <p>Set in Instrument Serif, Geist and Geist Mono. No framework. Built with AI assistance (Claude Code), directed and tested by me. Press Ctrl+K to jump anywhere.</p>
+      <p><a href="#main">Back to top <span aria-hidden="true">↑</span></a></p>
+    </div>
+    <p class="colophon__mark" aria-hidden="true">Sudasun<em>.</em></p>
+  </footer>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
