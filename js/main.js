@@ -225,6 +225,7 @@ var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       holder = document.createElement("a");
       holder.className = "shot-link stage__img";
       holder.hidden = true;
+      for (var f = 0; f < items.length; f++) if (!items[f].video) { holder.href = items[f].big; break; }  // a real link, even while hidden
       holder.innerHTML = '<img alt="" decoding="async">';
       stage.appendChild(holder);
     }
