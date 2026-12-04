@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Velonix Customs · Sudasun</title>
-  <meta name="description" content="A 3D vehicle showroom. Rotate five vehicles, customise one in the configurator and rev its engine.">
+  <meta name="description" content="A 3D vehicle showroom. Rotate fourteen vehicles, from a rally car to a V12 berlinetta, customise one in the configurator and rev its engine.">
   <link rel="canonical" href="https://sudasun.vercel.app/work/velonix">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Sudasun">
   <meta property="og:title" content="Velonix Customs · Sudasun">
-  <meta property="og:description" content="A 3D vehicle showroom. Rotate five vehicles, customise one in the configurator and rev its engine.">
+  <meta property="og:description" content="A 3D vehicle showroom. Rotate fourteen vehicles, from a rally car to a V12 berlinetta, customise one in the configurator and rev its engine.">
   <meta property="og:url" content="https://sudasun.vercel.app/work/velonix">
   <meta property="og:image" content="https://sudasun.vercel.app/assets/og-image-v6.png">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="Sudasun, front-end developer in Bangkok: 12 projects, 3 games, 400+ tests, with screenshots of Resonance, Siam Library, Velonix, Mahabharat and Buried at Isle Wood">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Velonix Customs · Sudasun">
-  <meta name="twitter:description" content="A 3D vehicle showroom. Rotate five vehicles, customise one in the configurator and rev its engine.">
+  <meta name="twitter:description" content="A 3D vehicle showroom. Rotate fourteen vehicles, from a rally car to a V12 berlinetta, customise one in the configurator and rev its engine.">
   <meta name="twitter:image" content="https://sudasun.vercel.app/assets/og-image-v6.png">
 
   <link rel="preload" href="/fonts/instrument-serif-normal-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -60,7 +60,7 @@
       <header class="case__head">
         <span class="label case__label">04 — 3D web app</span>
         <h1 id="case-title" class="case__title">Velonix Customs</h1>
-        <p class="case__lede">A 3D vehicle showroom. Rotate five vehicles, customise one in the configurator and rev its engine.</p>
+        <p class="case__lede">A 3D vehicle showroom. Rotate fourteen vehicles, from a rally car to a V12 berlinetta, customise one in the configurator and rev its engine.</p>
       </header>
         <div class="case__media">
           <figure class="frame stage">
@@ -69,14 +69,14 @@
                  srcset="/assets/velonix-800.webp 800w, /assets/velonix-1600.webp 1600w"
                  sizes="(min-width: 1264px) 1200px, calc(100vw - 2 * var(--gutter))"
                  width="1600" height="1000" loading="lazy" decoding="async"
-                 alt="Velonix configurator: a blue coupé rendered in 3D on a neon grid, beside a panel of model, paint and wheel options and a running price.">
+                 alt="Velonix configurator: a red V12 coupé rendered in 3D on a neon grid, beside a list of models tagged Special and a running price of $320,000.">
           </figure>
         </div>
 
       <div class="case__grid">
         <aside class="case__aside" aria-label="Summary">
           <ul class="facts" role="list">
-              <li><b>5</b><span>vehicles in 3D</span></li>
+              <li><b>14</b><span>vehicles in 3D</span></li>
               <li><b>1</b><span>shared Three.js scene</span></li>
               <li><b>0</b><span>audio files: the engine is made in code</span></li>
             </ul>
@@ -90,17 +90,17 @@
           <section class="case__sec" aria-labelledby="s-0">
             <h2 id="s-0" class="case__h label">Case study</h2>
             <ol class="steps" role="list">
-                  <li><span class="label">Problem</span><p>Show five vehicles in 3D and let people hear the engine, without making the page slow.</p></li>
+                  <li><span class="label">Problem</span><p>Show fourteen vehicles in 3D and give each one its own engine sound, without making the page slow.</p></li>
                   <li><span class="label">Decision</span><p>One shared Three.js scene for the home page and the configurator, and engine sound generated with the Web Audio API instead of recorded files.</p></li>
                   <li><span class="label">Trade-off</span><p>Engine sound made in code is tiny and loads instantly, but it is a synthesised approximation, not a recording of a real engine.</p></li>
-                  <li><span class="label">Result</span><p>No audio files to download, and browser tests confirm the home page still works when 3D (WebGL) is unavailable.</p></li>
+                  <li><span class="label">Result</span><p>No audio files to download: fourteen engines, from a rotary to an anti-lag rally boxer, all come from one synth. Browser tests confirm the home page still works when 3D (WebGL) is unavailable.</p></li>
                 </ol>
           </section>
           <section class="case__sec" aria-labelledby="s-1">
             <h2 id="s-1" class="case__h label">Highlights</h2>
             <dl class="project__meta">
-                  <div><dt class="label">Detail</dt><dd>Engine sound made in code, no audio files</dd></div>
-                  <div><dt class="label">Tests</dt><dd>28 automated tests on every push: each engine sound stays finite and audible, and both pages boot in headless Chrome, including without WebGL or three.js</dd></div>
+                  <div><dt class="label">Detail</dt><dd>Engine sound made in code, no audio files: each vehicle fires its own way, with uneven boxer pulses, rotary firing, anti-lag bangs and gearbox whine</dd></div>
+                  <div><dt class="label">Tests</dt><dd>55 automated tests on every push: each of the 14 engine sounds stays finite and audible at two sample rates, and both pages boot in headless Chrome, including without WebGL or three.js</dd></div>
                   <div><dt class="label">Accessibility</dt><dd>axe finds no issues on either page, in the dark or the light theme</dd></div>
                   <div><dt class="label">Role</dt><dd>Solo: design, 3D, front end</dd></div>
                 </dl>
