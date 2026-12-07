@@ -947,6 +947,7 @@ p a:not(.pill), dd a:not(.badge) { text-decoration: underline; text-decoration-t
   text-wrap: balance;
 }
 .about__lede em { color: var(--accent); }
+.about__story { margin-top: 1.5rem; font-size: var(--step-0); line-height: 1.55; color: var(--ink-2); max-width: 52ch; }
 .toolkit { display: grid; align-content: start; border-top: 1px solid var(--rule); }
 .toolkit > div {
   display: grid;
