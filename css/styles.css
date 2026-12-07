@@ -641,7 +641,7 @@ p a:not(.pill), dd a:not(.badge) { text-decoration: underline; text-decoration-t
 }
 .steps li:last-child::after { display: none; }
 .steps .label { display: block; margin-bottom: .15rem; color: var(--ink); font-weight: 500; }
-.steps p { font-size: var(--step--1); line-height: 1.55; color: var(--ink-2); max-width: 62ch; }
+.steps p, .case__sec > p { font-size: var(--step--1); line-height: 1.55; color: var(--ink-2); max-width: 62ch; }
 
 /* Links as pills */
 .project__links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
