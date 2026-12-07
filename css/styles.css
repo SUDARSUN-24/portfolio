@@ -793,6 +793,7 @@ p a:not(.pill), dd a:not(.badge) { text-decoration: underline; text-decoration-t
 /* A short muted clip in place of the lead shot; poster first, plays when on screen */
 .project__shot--video { position: relative; overflow: hidden; }
 .project__shot--video video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0b0b0b; }
+.case__sec > video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0b0b0b; border-radius: var(--radius); }
 .clip-toggle {
   position: absolute; right: .75rem; bottom: .75rem;
   display: inline-flex; align-items: center; gap: .4rem;
