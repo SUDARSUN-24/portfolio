@@ -239,6 +239,7 @@ p a:not(.pill), dd a:not(.badge) { text-decoration: underline; text-decoration-t
   transition: background-color .2s ease;
 }
 .masthead__cta:hover { background: var(--accent); color: var(--on-accent); }
+@media (max-width: 359px) { .masthead__nav { gap: .6rem; } .masthead__cta { padding-inline: .7rem; } }
 .masthead__progress {
   position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%;
   background: var(--accent);
