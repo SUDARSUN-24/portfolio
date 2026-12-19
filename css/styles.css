@@ -797,6 +797,8 @@ p a:not(.pill), dd a:not(.badge) { text-decoration: underline; text-decoration-t
 .award { margin-top: 1rem; max-width: 40rem; }
 .award .shot-link { height: auto; border: 1px solid var(--rule); border-radius: var(--radius); }
 .award img { display: block; width: 100%; height: auto; }
+.award--pair { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: 48rem; }
+@media (max-width: 560px) { .award--pair { grid-template-columns: 1fr; } }
 .clip-toggle {
   position: absolute; right: .75rem; bottom: .75rem;
   display: inline-flex; align-items: center; gap: .4rem;
