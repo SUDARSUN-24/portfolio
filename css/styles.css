@@ -275,6 +275,15 @@ p a:not(.pill), dd a:not(.badge) { text-decoration: underline; text-decoration-t
   background: var(--card);
   color: var(--ink);
 }
+.hero__award {
+  display: inline-flex; align-items: center; gap: .7rem; margin-top: .7rem;
+  padding: .35rem .9rem .35rem .35rem; border: 1px solid var(--accent); border-radius: 999px;
+  background: var(--accent-soft); color: var(--ink); text-decoration: none; font-size: var(--step--1);
+  transition: background .2s ease;
+}
+.hero__award:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.hero__award-tag { padding: .3rem .65rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); }
+@media (max-width: 560px) { .hero__award { align-items: flex-start; border-radius: var(--radius); } .hero__award-tag { flex: none; } }
 .pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
 .pulse::after {
   content: ""; position: absolute; inset: 0; border-radius: 50%;
@@ -1342,3 +1351,18 @@ p a:not(.pill), dd a:not(.badge) { text-decoration: underline; text-decoration-t
 .case__all a::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--p); }
 .case__all a:hover { border-color: var(--p); }
 .case__media .stage--auto { max-width: 800px; }
+
+/* Award box (The Last Frequency) */
+.prize {
+  display: flex; align-items: center; gap: 1rem; margin-block: .25rem 1.25rem; padding: .7rem 1.1rem .7rem .7rem;
+  border: 1px solid color-mix(in srgb, var(--p) 60%, transparent); border-radius: var(--radius);
+  background: color-mix(in srgb, var(--p) 14%, transparent); color: inherit; text-decoration: none;
+  transition: border-color .2s ease, background .2s ease;
+}
+.prize:hover { border-color: var(--p); background: color-mix(in srgb, var(--p) 20%, transparent); }
+.prize img { width: 4.5rem; height: 6rem; flex: none; object-fit: cover; object-position: 60% 30%; border-radius: 6px; }
+.prize__text { display: grid; gap: .2rem; }
+.prize__kicker { color: var(--p-ink, var(--ink)); }
+.prize__title { font-family: var(--serif); font-weight: 400; font-size: var(--step-2); line-height: 1.05; }
+.prize__by { color: var(--muted); font-size: var(--step--1); }
+.prize--case { margin-top: 1rem; max-width: 34rem; }
