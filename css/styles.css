@@ -1299,6 +1299,12 @@ p a:not(.pill), dd a:not(.badge) { text-decoration: underline; text-decoration-t
 .card--more .frame { transition: translate .35s var(--ease-out), box-shadow .35s ease; }
 .card--more:hover .frame { translate: 0 -4px; box-shadow: 0 0 0 3px var(--p); }
 @media (min-width: 760px) { .more__grid { grid-template-columns: 1fr 1fr; } }
+/* the first card can take the whole row: picture left, words right */
+@media (min-width: 760px) {
+  .card--wide { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2rem; }
+  .card--wide > .frame { grid-column: 1; grid-row: 1 / span 6; align-self: start; margin-bottom: 0; }
+  .card--wide > :not(.frame) { grid-column: 2; }
+}
 
 /* Project page */
 .case { position: relative; padding-block: 2rem 3rem; }
