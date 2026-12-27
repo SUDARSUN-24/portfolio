@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MeshPrep · Sudasun</title>
-  <meta name="description" content="A browser tool that gets AI-made 3D models ready for a game: it makes the file smaller, stands the model on the floor and can add a skeleton with animations.">
+  <meta name="description" content="A browser tool that gets AI-made 3D models ready for a game: it makes the file smaller, stands the model on the floor and can add a skeleton with animations and a face that talks.">
   <link rel="canonical" href="https://sudasun.vercel.app/work/meshprep">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Sudasun">
   <meta property="og:title" content="MeshPrep · Sudasun">
-  <meta property="og:description" content="A browser tool that gets AI-made 3D models ready for a game: it makes the file smaller, stands the model on the floor and can add a skeleton with animations.">
+  <meta property="og:description" content="A browser tool that gets AI-made 3D models ready for a game: it makes the file smaller, stands the model on the floor and can add a skeleton with animations and a face that talks.">
   <meta property="og:url" content="https://sudasun.vercel.app/work/meshprep">
   <meta property="og:image" content="https://sudasun.vercel.app/assets/og-image-v13.png">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="Sudasun, front-end developer in Bangkok: 18 projects, 6 games, 610+ tests and 12 live sites, with screenshots of Resonance, Siam Library, Velonix, The Last Frequency and Ember Sanctum">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MeshPrep · Sudasun">
-  <meta name="twitter:description" content="A browser tool that gets AI-made 3D models ready for a game: it makes the file smaller, stands the model on the floor and can add a skeleton with animations.">
+  <meta name="twitter:description" content="A browser tool that gets AI-made 3D models ready for a game: it makes the file smaller, stands the model on the floor and can add a skeleton with animations and a face that talks.">
   <meta name="twitter:image" content="https://sudasun.vercel.app/assets/og-image-v13.png">
 
   <link rel="preload" href="/fonts/instrument-serif-normal-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -60,7 +60,7 @@
       <header class="case__head">
         <span class="label case__label">09 · 3D model tool · solo</span>
         <h1 id="case-title" class="case__title">MeshPrep <em>3D models, ready for a game</em></h1>
-        <p class="case__lede">A browser tool that gets AI-made 3D models ready for a game: it makes the file smaller, stands the model on the floor and can add a skeleton with animations.</p>
+        <p class="case__lede">A browser tool that gets AI-made 3D models ready for a game: it makes the file smaller, stands the model on the floor and can add a skeleton with animations and a face that talks.</p>
       </header>
         <div class="case__media" data-gallery>
           <figure class="frame stage">
@@ -74,12 +74,15 @@
             </a>
           </figure>
           <ul class="gallery" aria-label="More screenshots from MeshPrep">
+            <li><a class="shot-link" href="/assets/meshprep-face-1600.webp" data-caption="The sample character came without a skeleton or a face that moves. MeshPrep found the eyes, brows and lips, cut the mouth open and added teeth and a tongue.">
+              <img src="/assets/meshprep-face-800.webp" width="800" height="500" loading="lazy" decoding="async"
+                   alt="Close view of a simple character with an open, smiling mouth and raised brows. The panel beside it says 19 bones, 6 clips and 8 face shapes."></a></li>
             <li><a class="shot-link" href="/assets/meshprep-dog3-1600.webp" data-caption="A sample dog that came without a skeleton. MeshPrep added 21 bones and five animations; here it walks.">
               <img src="/assets/meshprep-dog3-800.webp" width="800" height="500" loading="lazy" decoding="async"
                    alt="A simple yellow dog in the middle of a step on the grid, with the PetWalk animation playing and a panel that says 21 bones and 5 clips."></a></li>
-            <li><a class="shot-link" href="/assets/meshprep-relic3-1600.webp" data-caption="A sample relic with a large texture: 4.02 MB became 156 KB.">
-              <img src="/assets/meshprep-relic3-800.webp" width="800" height="500" loading="lazy" decoding="async"
-                   alt="A golden knot on a stone base beside a see-through person that shows its size. The panel says 156 KB, 96 percent smaller."></a></li>
+            <li><a class="shot-link" href="/assets/meshprep-relic4-1600.webp" data-caption="A sample relic with a large texture: 4.02 MB became 158 KB.">
+              <img src="/assets/meshprep-relic4-800.webp" width="800" height="500" loading="lazy" decoding="async"
+                   alt="A golden knot on a stone base beside a see-through person that shows its size. The panel says 158 KB, 96 percent smaller."></a></li>
           </ul>
           <p class="gallery__note label">Captured in Chrome on a laptop.</p>
         </div>
@@ -87,11 +90,11 @@
       <div class="case__grid">
         <aside class="case__aside" aria-label="Summary">
           <ul class="facts" role="list">
-              <li><b>36</b><span>automated tests, on every push</span></li>
+              <li><b>54</b><span>automated tests, on every push</span></li>
               <li><b>−67%</b><span>file size of a real game character, in one click</span></li>
               <li><b>0</b><span>uploads: the work happens in your browser</span></li>
             </ul>
-          <ul class="tags" role="list" aria-label="Built with"><li>React</li><li>TypeScript</li><li>Three.js</li><li>glTF Transform</li><li>WebAssembly</li><li>Web Workers</li><li>Vitest</li></ul>
+          <ul class="tags" role="list" aria-label="Built with"><li>React</li><li>TypeScript</li><li>Three.js</li><li>glTF Transform</li><li>MediaPipe</li><li>WebAssembly</li><li>Web Workers</li><li>Vitest</li></ul>
           <p class="project__links">
               <a class="pill pill--solid" href="https://meshprep.vercel.app/">Open the tool<span class="sr-only">: MeshPrep</span> <span aria-hidden="true">↗</span></a>
             </p>
@@ -109,17 +112,17 @@
           <section class="case__sec" aria-labelledby="s-1">
             <h2 id="s-1" class="case__h label">Highlights</h2>
             <dl class="project__meta">
-                  <div><dt class="label">Skeletons</dt><dd>Adds a 19-bone skeleton to a person or a 21-bone skeleton to a four-legged animal, with ready-made animations. For a person it first measures the shoulders, elbows and wrists on the model, so a raised arm does not pull the clothes along. I checked this on 56 characters from my games</dd></div>
-                  <div><dt class="label">Faces</dt><dd>Adds eight face shapes, such as an open jaw, a smile and a blink, so a character can talk</dd></div>
+                  <div><dt class="label">Skeletons</dt><dd>Adds a 19-bone skeleton to a person or a 21-bone skeleton to a four-legged animal, with ready-made animations. For a person it looks at the model from four sides and finds the shoulders, elbows, wrists, hips, knees and feet, so the joints bend in the right place. A character that looks backwards is turned to the front. I checked this on 56 characters from my games</dd></div>
+                  <div><dt class="label">Faces</dt><dd>Finds the eyes, brows, lips and jaw, cuts the mouth open, adds teeth and a tongue, and makes eight expressions such as a smile and a blink. The character can talk right away</dd></div>
                   <div><dt class="label">GitHub</dt><dd>Paste the address of a public GitHub repository to look at the 3D models inside it</dd></div>
                   <div><dt class="label">Command line</dt><dd>The same fixes run from a terminal, so an AI coding tool can check and fix a whole folder of models</dd></div>
                   <div><dt class="label">Safety</dt><dd>A strict security policy, only https links, and a size limit so a huge file cannot freeze the page</dd></div>
-                  <div><dt class="label">Tests</dt><dd>36 tests, run by GitHub Actions on every push</dd></div>
+                  <div><dt class="label">Tests</dt><dd>54 tests, run by GitHub Actions on every push</dd></div>
                 </dl>
           </section>
           <section class="case__sec" aria-labelledby="s-2">
             <h2 id="s-2" class="case__h label">Known limits</h2>
-            <p>The first version is from December 2026. The automatic skeleton needs arms it can tell apart from the body. When it cannot, for example on a statue or a wide robe, it uses standard proportions and says so. Those characters still need a check by eye.</p>
+            <p>The first version is from December 2026. Hands move as one piece, single fingers have no bones yet. The face has to be visible: on a statue or a mask nothing is found, and the face can be placed by hand instead. Looking for the face happens only on the website, the command line works from the outline of the body. The first use loads about 25 MB.</p>
           </section>
         </div>
       </div>
